@@ -1,0 +1,5 @@
+# Pinned fixes for the DOM-test tooling (Dependabot, checklist A8, user OK 10-31):
+# undici (via jsdom) and source-map-js (via css-tree). Test-only; nothing here ships.
+overrides:
+  undici: 8.12.3
+  source-map-js: 1.2.2

@@ -1,0 +1,22 @@
+[
+  {"id":"q01","query":"复盘订单晚发货时，需要收集哪些日期和原因信息？","expected_source_ids":["sample-0"],"kind":"paraphrase"},
+  {"id":"q02","query":"一批订单没有按时发出，团队把原因全部说成产能不够。还应从哪些方面区分延期原因？","expected_source_ids":["sample-0"],"kind":"scenario"},
+  {"id":"q03","query":"为了持续跟踪交货拖延，可以采用什么周期的清单，清单里应区分哪些问题？","expected_source_ids":["sample-0"],"kind":"paraphrase"},
+  {"id":"q04","query":"调查仓库里长期积压的物料，需要准备哪些基础数据？","expected_source_ids":["sample-1"],"kind":"paraphrase"},
+  {"id":"q05","query":"某种物料已经半年没人领用，可以直接认定报废并处理吗？资料要求先做什么？","expected_source_ids":["sample-1"],"kind":"scenario"},
+  {"id":"q06","query":"评估库存积压时，除了现有数量和存放时间，还需要了解哪些需求与采购信息？","expected_source_ids":["sample-1"],"kind":"paraphrase"},
+  {"id":"q07","query":"整理业务人员访谈纪要时，除了对方的看法，还应该记录哪些内容？","expected_source_ids":["sample-2"],"kind":"paraphrase"},
+  {"id":"q08","query":"受访者说某个流程效率很低，但拿不出实例和数据。这个判断能直接写进报告结论吗，应如何跟进？","expected_source_ids":["sample-2"],"kind":"scenario"},
+  {"id":"q09","query":"衡量订单是否按约定日期交付的比例时，分子和分母分别是什么？","expected_source_ids":["sample-3"],"kind":"paraphrase"},
+  {"id":"q10","query":"有人用本月按时交付的订单数除以上季度应交付的订单数，这种统计口径哪里有问题？","expected_source_ids":["sample-3"],"kind":"scenario"},
+  {"id":"q11","query":"统计订单按期交付比例时，已经取消的订单在说明中应怎样处理？","expected_source_ids":["sample-3"],"kind":"paraphrase"},
+  {"id":"q12","query":"员工出差回来报销，需要提交哪些凭证和审批材料？","expected_source_ids":["sample-4"],"kind":"paraphrase"},
+  {"id":"q13","query":"差旅费用材料准备齐后，是直接交财务，还是先由其他负责人审核？","expected_source_ids":["sample-4"],"kind":"scenario"},
+  {"id":"q14","query":"机器发生故障时，维修工单应该包含哪些信息？","expected_source_ids":["sample-5"],"kind":"paraphrase"},
+  {"id":"q15","query":"设备已经修好，如果之后要核算停机造成的损失，还必须补记哪个时间点？","expected_source_ids":["sample-5"],"kind":"scenario"},
+  {"id":"q16","query":"一张维修记录只有故障现象和处理办法，没有设备标识、维修人员或时间。按资料要求还缺哪些记录？","expected_source_ids":["sample-5"],"kind":"scenario"},
+  {"id":"q17","query":"每周开会检查上次布置工作的进展时，应核对哪些事项？","expected_source_ids":["sample-6"],"kind":"paraphrase"},
+  {"id":"q18","query":"周会上旧任务还没完成，又安排了新任务。旧任务的记录怎么处理，新任务需要明确什么？","expected_source_ids":["sample-6"],"kind":"scenario"},
+  {"id":"q19","query":"员工出差住宿每晚最高可以报销多少元？","expected_source_ids":[],"kind":"unanswerable"},
+  {"id":"q20","query":"公司去年全年实际的准时交付率是多少？","expected_source_ids":[],"kind":"unanswerable"}
+]

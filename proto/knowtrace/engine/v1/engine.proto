@@ -1,0 +1,757 @@
+syntax = "proto3";
+
+package knowtrace.engine.v1;
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+// Contract v0 (KnowTrace #18), additive checked-stream events (KnowTrace #96, 2026-11-08).
+// v0 is the delivery milestone; v1 is the wire package. Preserve S0 field numbers/enum values.
+// The initial draft's table/header types were revised before freezing; see DESIGN.md 6.1.
+// The Server source commit identifies this version; KnowTrace receives a read-only copy.
+//
+// EngineService answers questions over knowledge bases. KnowTrace (Python) implements it for
+// real and mock-engine implements it for demos, tests and load tests; KnowTrace Server calls it.
+//
+// v0 uses authorization: Bearer <service token> metadata, over TLS for remote connections.
+// Tokens are configured through the environment and bound to a workspace/knowledge base;
+// plaintext is allowed only by explicit loopback-development configuration (see DESIGN 6.1).
+// Callers authenticate as trusted services; workspace_id is REQUIRED and must be authorized,
+// including for job/run lookups. Unknown or out-of-scope IDs return NOT_FOUND. All request_id
+// values match [A-Za-z0-9_-]{1,64} (UUID recommended) and are unique within a workspace except
+// retries explicitly allowed below. This also applies to history and target request IDs.
+// Each v0 engine instance serves exactly one configured knowledge base; every KB scope must
+// match it exactly or return NOT_FOUND. Answer/Retrieve during import return ENGINE_BUSY
+// (RESOURCE_EXHAUSTED); GetImport/GetRun remain readable while work is running.
+// Propagate x-trace-id metadata and the caller's deadline/cancellation to downstream work.
+// Answer callers should default to at least 120 seconds, never resetting the remaining budget
+// on a downstream call. The engine caps Answer at min(caller deadline, 600 seconds).
+// Cancellation is cooperative: stop at checkpoints, not by preempting a parser/reranker.
+// Engine #22 adds a check per reranking batch; an in-flight operation may delay cancellation.
+// No automatic Answer retry. v0 never returns web evidence; web fields are retained for later.
+// SubmitImport, SubmitImportStream, StopImport, ResumeImport and DeleteDocumentVersion share
+// a durable mutation namespace keyed by (workspace_id, request_id). Bind each accepted key to
+// its RPC and complete payload/target; conflicting reuse returns ALREADY_EXISTS / REQUEST_ID_CONFLICT.
+// Replays of job mutations return the original job's current snapshot without starting new work.
+// Delete replays confirm durable ABSENT for the bound version. Persist acceptance and its state
+// transition atomically. Retain job keys for the job lifetime and deletion keys with the tombstone.
+//
+// Failures use gRPC status with a fixed code as the status message and EngineError in details;
+// never return exception text, paths, credentials or raw model responses as error messages.
+// Transport/client-generated failures (notably cancellation/deadline) may have no details;
+// callers retain their own request_id and must handle the gRPC category without parsing text.
+// IDs are opaque identifiers, not filesystem paths. Display names must not expose local paths;
+// Source.location_text contains only a location inside a document. Source.url is for public
+// web evidence, never an internal download URL, signed object URL or credential-bearing URL.
+// Health/readiness use the standard grpc.health.v1 service, outside this contract.
+service EngineService {
+  // Success (including insufficient) ends with exactly one Done, then OK/EOF. Cancellation,
+  // deadline and failures end with non-OK status, without requiring Done. OK/EOF without Done
+  // is a protocol failure. v0 emits no Delta; citations arrive after generation, before Done.
+  // Optional EvidenceFound precedes generation; optional ClaimChecked follows whole-answer
+  // validation and citations, immediately before Done. Upgrade receiving clients before
+  // enabling these events: historical strict clients may reject unknown oneof members.
+  // A reused request_id returns ALREADY_EXISTS; inspect GetRun instead.
+  rpc Answer(AnswerRequest) returns (stream AnswerResponse);
+  // Retrieval only, without generation. Hits are ordered best first and scoped to the request.
+  rpc Retrieve(RetrieveRequest) returns (RetrieveResponse);
+  // Acknowledges a durable asynchronous job; ending this RPC does NOT cancel the accepted job.
+  // v0 executes one import at a time; accepted jobs queue FIFO (implemented by engine #22).
+  // Retry the same workspace/request_id and identical payload to recover a lost acknowledgement.
+  // Reusing that key with a different payload returns ALREADY_EXISTS, never a second job.
+  rpc SubmitImport(SubmitImportRequest) returns (SubmitImportResponse);
+  // Single immutable original, same job lifecycle as SubmitImport. First frame must be the
+  // sole header, then nonempty chunks of at most 1 MiB with contiguous byte offsets from 0.
+  // Per-message transport limit remains 4 MiB; declared and received total <=200 MiB.
+  // Only clean EOF with exact original length and SHA-256 can accept a job. Over limit:
+  // RESOURCE_EXHAUSTED. Malformed ordering, length or digest: INVALID_ARGUMENT. Aborted or
+  // invalid uploads discard temporary bytes and do not consume the mutation key.
+  // Retrying the same verified header and bytes (including with different chunk boundaries)
+  // reuses the job. Cross-RPC key reuse is REQUEST_ID_CONFLICT. Version tombstones apply.
+  rpc SubmitImportStream(stream SubmitImportStreamRequest) returns (SubmitImportStreamResponse);
+  // Reads a snapshot; polling never starts or resumes work.
+  rpc GetImport(GetImportRequest) returns (GetImportResponse);
+  // Requests a cooperative stop. Replays never stop a later attempt. A terminal job is unchanged.
+  // A queued job is stopped atomically without starting a worker; see ImportJob.
+  rpc StopImport(StopImportRequest) returns (StopImportResponse);
+  // Resumes only retryable work on the same job, preserving completed files/checkpoints.
+  // Retry with the same request_id never schedules another attempt; a new resume request
+  // against a non-resumable job returns FAILED_PRECONDITION, never a concurrent worker.
+  // The attempt counter advances only when execution actually starts, not on acknowledgement.
+  rpc ResumeImport(ResumeImportRequest) returns (ResumeImportResponse);
+
+  // Durably fences this immutable version against late Submit/Resume and removes its
+  // searchable ownership, preserving other versions and shared content. Only an explicit
+  // ABSENT receipt for the exact target permits the platform to release its original.
+  // Same-key retries and new-key repeated deletes return ABSENT, including delete-before-import.
+  // Wrong scope: NOT_FOUND (never an absence receipt). Invalid arguments: INVALID_ARGUMENT.
+  // Key reused for a different mutation/target: ALREADY_EXISTS / REQUEST_ID_CONFLICT.
+  // Conflicting version digest: ALREADY_EXISTS / DOCUMENT_VERSION_CONFLICT.
+  // Active work: RESOURCE_EXHAUSTED / ENGINE_BUSY. Retry transient failure or lost replies
+  // with identical arguments and request_id. New import executions for a fenced version fail
+  // FAILED_PRECONDITION / DOCUMENT_VERSION_DELETED; historical job reads remain available.
+  rpc DeleteDocumentVersion(DeleteDocumentVersionRequest) returns (DeleteDocumentVersionResponse);
+  // Evaluation is read-only: no judging, report generation or rerunning a model here.
+  // After authorization, any deleted source blocks the entire record with FAILED_PRECONDITION
+  // (RUN_SOURCE_REMOVED), with no deleted text returned. Changed/moved sources are still readable
+  // but citations get review_required=true, computed at read time without rewriting the snapshot.
+  rpc GetRun(GetRunRequest) returns (GetRunResponse);
+}
+
+message AnswerRequest {
+  // Unique per call. Used for tracing and, from S2 on, for idempotent usage accounting.
+  string request_id = 1;
+  string workspace_id = 2;
+  // v0: exactly the instance's single configured KB; no implicit "all knowledge bases" access.
+  repeated string knowledge_base_ids = 3;
+  string question = 4;
+  // Earlier turns of the conversation, oldest first.
+  repeated Turn history = 5;
+  Strategy strategy = 6;
+  // Optional per-claim support validation; false by default.
+  bool support_check = 7;
+  // Absent = engine-configured bounded defaults. Supplied limits must be positive and within
+  // engine policy; reject excessive limits with INVALID_ARGUMENT rather than silently raising caps.
+  AgentLimits agent_limits = 8;
+}
+
+// FAST is the S0 wire name for the engine's fixed pipeline, not a latency promise.
+// UNSPECIFIED defaults to FAST. Under load the server may downgrade AGENT to FAST.
+enum Strategy {
+  STRATEGY_UNSPECIFIED = 0;
+  STRATEGY_FAST = 1;
+  STRATEGY_AGENT = 2;
+}
+
+message Turn {
+  Role role = 1;
+  string content = 2;
+  // Optional on ASSISTANT turns only; identifies a frozen run in the same workspace/KB.
+  // The engine uses its claims and source validity instead of trusting retold content.
+  // Must follow the request_id syntax; absent = legacy text history, never trusted as evidence.
+  optional string request_id = 3;
+}
+
+enum Role {
+  ROLE_UNSPECIFIED = 0;
+  ROLE_USER = 1;
+  ROLE_ASSISTANT = 2;
+}
+
+// AnswerResponse carries one event of the answer stream. Receivers ignore unknown future
+// event members, within the same stream size/count limits; an empty event is still invalid.
+message AnswerResponse {
+  oneof event {
+    Stage stage = 1;
+    Delta delta = 2;
+    Citation citation = 3;
+    Done done = 4;
+    EvidenceFound evidence_found = 5;
+    ClaimChecked claim_checked = 6;
+  }
+}
+
+// Optional, at most once, after retrieval freezes its evidence and before generation.
+// Preview only: the listed material is NOT yet support for a checked claim. No source text.
+message EvidenceFound {
+  // At most 32 unique E group IDs, in frozen evidence order; gaps are allowed. Empty is legal.
+  repeated EvidencePlace items = 1;
+}
+
+message EvidencePlace {
+  // E group ID (e.g. E1), not an E1.S1 citation ID; at most 16 ASCII characters.
+  string evidence_id = 1;
+  // Display name only, never a local path or URL. Empty means unavailable; max 512 code points.
+  string source = 2;
+  // Location inside the source, no source text or local path; max 512 code points.
+  string location = 3;
+  // 1-based physical page/slide; absent if unknown, never zero.
+  optional uint32 page = 4;
+}
+
+// Optional event sequence after the WHOLE answer passed validation, not token-by-token output.
+// If used, send every Done.result.claims entry exactly once, in order, after Citation events
+// and immediately before Done (no more stages or citations). An answer with no claims emits
+// none. text/evidence_ids must exactly equal that final claim, including ID order.
+// No claim kind is asserted here: fact/inference remains authoritative in Done.result.
+message ClaimChecked {
+  // Zero-based index into Done.result.claims, contiguous from zero, at most 128 claims.
+  uint32 index = 1;
+  // Nonblank, UTF-8, at most 16384 bytes, matching the final claim.
+  string text = 2;
+  // Nonempty unique E*.S* IDs, at most 128; must resolve to earlier Citation events.
+  repeated string evidence_ids = 3;
+}
+
+// Canonical names: retrieval, generation, citation; agent also plan, tool, stop, fallback.
+// Stage names are machine identifiers, not raw tool output. Older S0 streams used retrieve and
+// generate; clients may map those aliases. Clients must tolerate future names/repeated stages.
+message Stage {
+  string name = 1;
+  optional uint32 step = 2;
+  // Fixed code only, e.g. AGENT_STEP_LIMIT; no exception text or model reasoning.
+  string reason_code = 3;
+}
+
+// Optional event: zero or more are legal; the v0 engine sends ZERO Delta events.
+// Delta is provisional display text. Done.result is the authoritative structured answer;
+// clients must not treat deltas as verified claims or concatenate them into the final result.
+message Delta {
+  string text = 1;
+}
+
+// Citation points at the source of a statement in the answer.
+message Citation {
+  string document_id = 1;
+  // May be empty for agent reading windows and future web evidence.
+  string chunk_id = 2;
+  string title = 3;
+  // Legacy S0 display field; v0 engine leaves empty and uses quote.
+  string snippet = 4;
+  // Unique within this answer/run, e.g. E2.S1. S is a <=900-code-point segment, not necessarily
+  // a sentence. Whitespace segments are dropped without renumbering, so IDs can have gaps.
+  string evidence_id = 5;
+  // The entire S segment, restored programmatically from the evidence actually sent.
+  string quote = 6;
+  Source source = 7;
+  // v0: the final generation call_id. The same run-wide IDs are reused by support checks;
+  // planning calls have no E evidence. Retained as future-proof explicit provenance.
+  string model_call_id = 8;
+  // v0: identical to evidence_id. Match (model_call_id, sent_evidence_id) to frozen evidence.
+  string sent_evidence_id = 9;
+  EvidenceAnchor anchor = 10;
+  // Recomputed on GetRun: true if a source version/location changed. Frozen quote/hash/offsets
+  // stay unchanged. Deleted sources fail the whole read instead (RUN_SOURCE_REMOVED).
+  bool review_required = 11;
+}
+
+// Exact verification context for a sent S segment. Hashes use UTF-8 bytes with NO Unicode,
+// whitespace or newline normalization. start/end are 0-based Unicode CODE POINT indices,
+// [start, end), not UTF-8 bytes or UTF-16 units (Go uses []rune). Absent offsets mean unknown.
+// Offsets are both present or both absent; when present, 0 <= start < end <= parent length.
+message EvidenceAnchor {
+  EvidenceScope scope = 1;
+  string parent_text_sha256 = 2;
+  optional uint64 start = 3;
+  optional uint64 end = 4;
+  // E group ID, e.g. E2. The engine stores S segments plus this anchor, not a separate E text.
+  string parent_evidence_id = 5;
+}
+
+enum EvidenceScope {
+  EVIDENCE_SCOPE_UNSPECIFIED = 0;
+  // Offsets into the complete record including its engine-added prefix.
+  EVIDENCE_SCOPE_RECORD = 1;
+  // Offsets into prefix + chunk/window text; it need not be a substring of the complete record.
+  EVIDENCE_SCOPE_CHUNK = 2;
+  // Reserved for a future web mode; v0 does not return web evidence.
+  EVIDENCE_SCOPE_WEB_SNAPSHOT = 3;
+}
+
+// Done ends a successful stream. New implementations populate result and request_id.
+message Done {
+  FinishReason finish_reason = 1;
+  // Legacy aggregate; fill only if ALL invocations reported complete exact counts. Otherwise
+  // omit, not a partial sum. The mock may fill synthetic compatibility totals only when all
+  // model_usage entries are SYNTHETIC; those counts must never enter a billable ledger.
+  Usage usage = 2;
+  AnswerResult result = 3;
+  string request_id = 4;
+  // One item per model invocation (including agent/fallback/support checks), not per stream delta.
+  repeated ModelUsage model_usage = 5;
+}
+
+enum FinishReason {
+  FINISH_REASON_UNSPECIFIED = 0;
+  // The answer is complete.
+  FINISH_REASON_STOP = 1;
+  // The answer was cut off by a length limit.
+  // A v0 Done still requires a validated complete structured result; if truncation prevents
+  // parsing/validation, fail with ANSWER_INVALID_RESULT (INTERNAL), not a fabricated result.
+  FINISH_REASON_LENGTH = 2;
+}
+
+// Usage counts the model tokens spent on the answer.
+message Usage {
+  int64 input_tokens = 1;
+  int64 output_tokens = 2;
+}
+
+message AgentLimits {
+  // v0 caps: 8 steps, 12000 tokens, 120 seconds. Supplied values must be positive.
+  optional uint32 max_steps = 1;
+  optional int64 max_tokens = 2;
+  google.protobuf.Duration max_duration = 3;
+}
+
+message AnswerResult {
+  AnswerStatus status = 1;
+  repeated Claim claims = 2;
+  // Nonempty for INSUFFICIENT; describes missing facts, not a transport failure.
+  repeated string missing_info = 3;
+  // Complete final set, including citations streamed earlier. Each claim evidence_id resolves
+  // here uniquely: never include two different quotes under one final ID. v0 assigns IDs once
+  // per run, then support checks reuse them. model_call_id/sent_evidence_id identify the final
+  // generation's backing evidence. Quotes are entire S segments from that evidence.
+  repeated Citation citations = 4;
+  Strategy actual_strategy = 5;
+  // Empty unless agent fell back; fixed code only. The final result records the actual strategy.
+  string fallback_reason_code = 6;
+}
+
+enum AnswerStatus {
+  ANSWER_STATUS_UNSPECIFIED = 0;
+  ANSWER_STATUS_SUPPORTED = 1;
+  ANSWER_STATUS_INSUFFICIENT = 2;
+}
+
+message Claim {
+  string text = 1;
+  ClaimKind kind = 2;
+  repeated string evidence_ids = 3;
+}
+
+enum ClaimKind {
+  CLAIM_KIND_UNSPECIFIED = 0;
+  CLAIM_KIND_FACT = 1;
+  CLAIM_KIND_INFERENCE = 2;
+}
+
+// Source is shared by retrieval, citations and frozen evidence. IDs/hashes identify content;
+// location_text is for display only, never parsed by callers to recover structured coordinates.
+message Source {
+  string document_id = 1;
+  // record_text_sha256: lowercase SHA-256 of the COMPLETE record's UTF-8 bytes, including the
+  // engine-added prefix (table title/unit/period/basis/headers). No normalization. Not the
+  // original file hash, S quote hash or necessarily EvidenceAnchor.parent_text_sha256.
+  string text_sha256 = 2;
+  string location_text = 3;
+  SourceKind kind = 4;
+  // 1-based physical PDF page or presentation slide, not printed page labels; absent if unknown.
+  optional uint32 page = 5;
+  TableLocation table = 6;
+  string worksheet = 7;
+  CellRange cell_range = 8;
+  // 1-based chart/SmartArt index within the slide or DOCX paragraph/table index within the
+  // document. Invalid/skipped shapes still consume an index, so gaps are legal.
+  optional uint32 object_index = 9;
+  // Reserved for a future web mode; v0 leaves these web fields empty.
+  string url = 10;
+  google.protobuf.Timestamp fetched_at = 11;
+  // Displayed page dimensions in PDF points, after rotation/crop/UserUnit conversion. Populate
+  // together only when known, finite and positive; required whenever any bounds are supplied.
+  // v0 engine initially leaves bounds/dimensions absent until parser metadata is normalized.
+  optional double page_width_points = 12;
+  optional double page_height_points = 13;
+}
+
+enum SourceKind {
+  SOURCE_KIND_UNSPECIFIED = 0;
+  SOURCE_KIND_TEXT = 1;
+  SOURCE_KIND_PDF_PAGE = 2;
+  SOURCE_KIND_PDF_TABLE_ROW = 3;
+  SOURCE_KIND_PPT_SLIDE = 4;
+  SOURCE_KIND_PPT_CHART = 5;
+  SOURCE_KIND_PPT_SMARTART = 6;
+  SOURCE_KIND_PPT_NOTES = 7;
+  SOURCE_KIND_EXCEL_RANGE = 8;
+  SOURCE_KIND_WEB = 9;
+  SOURCE_KIND_DOCX_PARAGRAPH = 10;
+  SOURCE_KIND_DOCX_TABLE = 11;
+}
+
+// Inclusive, 1-based indices, for example R5C1:R5C4. Unknown range = absent message.
+message CellRange {
+  uint32 first_row = 1;
+  uint32 first_column = 2;
+  uint32 last_row = 3;
+  uint32 last_column = 4;
+}
+
+message TableLocation {
+  // Required positive PDF table index within Source.page, ordered top-to-bottom then left-to-
+  // right. For DOCX tables it matches Source.object_index within the document.
+  uint32 table_index = 1;
+  CellRange row_range = 2;
+  repeated TableCell original_cells = 3;
+  // Can span multiple columns and multiple header rows; preserve their ranges, not just text.
+  repeated ColumnHeader candidate_headers = 4;
+  // Absent means unknown; UI displays 未知 rather than inventing context.
+  optional string unit = 5;
+  optional string period = 6;
+  optional string basis = 7;
+  optional string title = 8;
+}
+
+message ColumnHeader {
+  // Inclusive header cell range; column bounds identify the affected data columns, and row
+  // bounds distinguish multi-level headers. Values follow CellRange's 1-based convention.
+  CellRange columns = 1;
+  string text = 2;
+}
+
+message TableCell {
+  CellRange range = 1;
+  string text = 2;
+  // Full merged-cell range, when covered by one. Carry labels forward but NEVER duplicate
+  // a numerical value into each covered cell. Empty/hole cells may have no bounds.
+  CellRange merged_from = 3;
+  BoundingBox bounds = 4;
+}
+
+// PDF points, origin at top-left of the displayed page, after crop/rotation/UserUnit conversion.
+// Never export legacy unrotated MediaBox coordinates as these bounds. The v0 engine initially
+// leaves bounds absent until it can also supply Source.page_width_points/page_height_points.
+message BoundingBox {
+  double left = 1;
+  double top = 2;
+  double right = 3;
+  double bottom = 4;
+}
+
+// Counts are optional: absent means not reported, whereas present zero means reported zero.
+// Billing uses only PROVIDER_REPORTED observations, deduplicated by workspace/request/call_id.
+// Validate provider input/output/total as nonnegative integers with input+output=total before
+// mapping. Conservative estimates map to UNSPECIFIED with counts absent, never reported zero.
+message ModelUsage {
+  string call_id = 1;
+  // Configuration label, never a base URL or local address.
+  string provider = 2;
+  // Provider response's model name, falling back to the configured name if absent.
+  string model = 3;
+  string stage = 4;
+  optional int64 input_tokens = 5;
+  optional int64 output_tokens = 6;
+  UsageSource source = 7;
+}
+
+enum UsageSource {
+  USAGE_SOURCE_UNSPECIFIED = 0;
+  USAGE_SOURCE_PROVIDER_REPORTED = 1;
+  // Mock-only deterministic counts. Must never enter a billable ledger.
+  USAGE_SOURCE_SYNTHETIC = 2;
+}
+
+// Used as a google.rpc.Status detail and in persisted job/run snapshots. The status message
+// repeats code; request_id correlates the original operation. Allowed codes are documented
+// in DESIGN.md. Unknown future codes must still be handled using the gRPC status category.
+// If the submitted request_id is invalid, return INVALID_ARGUMENT with an empty detail
+// request_id rather than reflecting untrusted text. The caller keeps its local correlation ID.
+message EngineError {
+  string code = 1;
+  string request_id = 2;
+}
+
+message RetrieveRequest {
+  string request_id = 1;
+  string workspace_id = 2;
+  // v0: exactly the instance's single configured KB; mismatches return NOT_FOUND.
+  repeated string knowledge_base_ids = 3;
+  string query = 4;
+  // v0: zero defaults to 5, maximum 20; values above the cap return INVALID_ARGUMENT.
+  uint32 top_k = 5;
+}
+
+message RetrieveResponse {
+  string request_id = 1;
+  repeated RetrievedChunk chunks = 2;
+}
+
+message RetrievedChunk {
+  string chunk_id = 1;
+  string text = 2;
+  Source source = 3;
+  // Opaque ranking score, not a probability or comparable across retrievers/models.
+  optional double score = 4;
+  // No E2.S1 ID here: those IDs are assigned to the evidence selected for a particular answer.
+}
+
+message SubmitImportStreamRequest {
+  oneof frame {
+    ImportStreamHeader header = 1;
+    ImportStreamChunk chunk = 2;
+  }
+}
+
+message SubmitImportStreamResponse {
+  ImportJob job = 1;
+}
+
+message ImportStreamHeader {
+  string request_id = 1;
+  string workspace_id = 2;
+  string knowledge_base_id = 3;
+  string document_id = 4;
+  string version = 5;
+  string filename = 6;
+  string media_type = 7;
+  // Length and lowercase SHA-256 of the complete original file, before parsing.
+  uint64 size_bytes = 8;
+  string content_sha256 = 9;
+}
+
+message ImportStreamChunk {
+  uint64 offset = 1;
+  bytes data = 2;
+}
+
+message DeleteDocumentVersionRequest {
+  string request_id = 1;
+  string workspace_id = 2;
+  string knowledge_base_id = 3;
+  string document_id = 4;
+  // Exact opaque ImportDocument.version; do not normalize.
+  string version = 5;
+  // Lowercase SHA-256 of original bytes, as in SubmitImport.
+  string content_sha256 = 6;
+}
+
+enum DocumentVersionState {
+  DOCUMENT_VERSION_STATE_UNSPECIFIED = 0;
+  DOCUMENT_VERSION_STATE_ABSENT = 1;
+}
+
+message DeleteDocumentVersionResponse {
+  string request_id = 1;
+  string workspace_id = 2;
+  string knowledge_base_id = 3;
+  string document_id = 4;
+  string version = 5;
+  string content_sha256 = 6;
+  DocumentVersionState state = 7;
+}
+
+message SubmitImportRequest {
+  string request_id = 1;
+  string workspace_id = 2;
+  string knowledge_base_id = 3;
+  // 1..1000 files. Entire serialized request (including all inline bytes) <=4 MiB.
+  // Oversized requests return RESOURCE_EXHAUSTED before job acceptance.
+  repeated ImportDocument documents = 4;
+}
+
+message ImportDocument {
+  string document_id = 1;
+  // Immutable nonempty version. Index writes are idempotent by workspace/KB/document/version.
+  // Reusing that tuple with a different content_sha256 returns ALREADY_EXISTS even if the
+  // submission has a new request_id; never overwrite an existing document version silently.
+  string version = 2;
+  string filename = 3;
+  // Must agree with the supported suffix: pdf, docx, pptx, xlsx, txt, md.
+  // Mismatch or unsupported format is a permanent file error IMPORT_FORMAT_UNSUPPORTED.
+  string media_type = 4;
+  // Required lowercase SHA-256 of original bytes. Hash while staging, verify separately after
+  // parsing and again after chunking. Mismatch is permanent file error IMPORT_CONTENT_MISMATCH.
+  string content_sha256 = 5;
+  oneof input {
+    // Small files only: the entire serialized SubmitImportRequest must fit the 4 MiB cap.
+    bytes content = 6;
+    // Preferred v0 input: relative path inside the configured workspace import root (Compose
+    // volume), not an absolute path/URL. Reject .. components, system-reserved names and any
+    // symlink/junction in the path; enforce root containment. Original file <=200 MiB.
+    // S3 object storage transport is deferred. Do not echo source paths in status messages.
+    string source_ref = 7;
+  }
+}
+
+message SubmitImportResponse {
+  ImportJob job = 1;
+}
+
+message GetImportRequest {
+  string request_id = 1;
+  string workspace_id = 2;
+  string job_id = 3;
+}
+
+message GetImportResponse {
+  ImportJob job = 1;
+}
+
+message StopImportRequest {
+  string request_id = 1;
+  string workspace_id = 2;
+  string job_id = 3;
+}
+
+message StopImportResponse {
+  // Acknowledges stop_requested, not necessarily a fully stopped worker. Poll GetImport.
+  ImportJob job = 1;
+}
+
+message ResumeImportRequest {
+  string request_id = 1;
+  string workspace_id = 2;
+  string job_id = 3;
+}
+
+message ResumeImportResponse {
+  ImportJob job = 1;
+}
+
+// queued -> running -> indexing -> succeeded/completed_with_errors; interruptions may leave
+// retryable_failed. Cooperative stop settles in retryable_failed / IMPORT_CANCELLED with
+// can_resume=true unless completion wins. The active file becomes retryable_failed, later
+// files stay pending, published successes remain. Persist stop_requested; on restart, abandoned
+// running/indexing jobs settle in retryable_failed / IMPORT_INTERRUPTED. Resume clears the flag.
+// For a queued job, Stop atomically removes its execution eligibility and settles immediately
+// in retryable_failed / IMPORT_CANCELLED, can_resume=true, preserving attempt and file states.
+// Before the first execution attempt stays 0 and files stay pending. If worker claim wins the
+// race, use the running cooperative-stop rules; if Stop wins, that worker must not start.
+// A resume cannot repair config/model mismatches: can_resume=false in those cases. Retryable
+// files restart preflight (reuse identical published versions); succeeded/skipped/permanent-
+// failed files are not rerun. Skipped/permanent failures make completion completed_with_errors.
+// Check stop between per-file steps and every 8 indexed chunks; single-file parsing is not
+// preemptible (120-second parse timeout). Discard results that arrive after stop was requested.
+message ImportJob {
+  string job_id = 1;
+  string submit_request_id = 2;
+  string workspace_id = 3;
+  string knowledge_base_id = 4;
+  ImportState state = 5;
+  // Increment once when a new execution actually starts (first execution = 1), NOT when a
+  // submission/resume is acknowledged. A startup/config failure before execution does not add 1.
+  uint32 attempt = 6;
+  bool stop_requested = 7;
+  bool can_resume = 8;
+  repeated ImportFile files = 9;
+  // Cumulative current file results/checkpoints, not a sum of retry attempts.
+  Diagnostics diagnostics = 10;
+  EngineError error = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+  ImportProgress progress = 14;
+}
+
+message ImportProgress {
+  // Index phases: opening, embedding, keyword, validating, publishing, ready. Tolerate future
+  // values; counts describe the current phase/checkpoint, not totals across retry attempts.
+  string phase = 1;
+  // Absent means unknown, not zero.
+  optional uint64 completed = 2;
+  optional uint64 total = 3;
+  optional uint64 reused = 4;
+}
+
+enum ImportState {
+  IMPORT_STATE_UNSPECIFIED = 0;
+  IMPORT_STATE_QUEUED = 1;
+  IMPORT_STATE_RUNNING = 2;
+  IMPORT_STATE_INDEXING = 3;
+  IMPORT_STATE_SUCCEEDED = 4;
+  IMPORT_STATE_COMPLETED_WITH_ERRORS = 5;
+  IMPORT_STATE_RETRYABLE_FAILED = 6;
+}
+
+message ImportFile {
+  string document_id = 1;
+  string version = 2;
+  // Machine stage identifier supplied by the parser adapter; tolerate future values.
+  string stage = 3;
+  // Legacy derived flag: true after this file's attempt ends (succeeded/skipped/either failure),
+  // false for pending/running. state is authoritative and distinguishes pending from running.
+  bool completed = 4;
+  // IMPORT_PARSE_INVALID is permanent; IMPORT_PARSE_FAILED/IMPORT_SOURCE_UNAVAILABLE/
+  // IMPORT_PARSER_UNAVAILABLE
+  // do not by themselves imply automatic retry. The engine sets retryable explicitly.
+  EngineError error = 5;
+  // Legacy derived flag: true exactly when state is RETRYABLE_FAILED.
+  bool retryable = 6;
+  // Absent means not measured yet, distinct from a measured zero.
+  optional uint64 indexed_chunks = 7;
+  Diagnostics diagnostics = 8;
+  ImportFileState state = 9;
+}
+
+enum ImportFileState {
+  IMPORT_FILE_STATE_UNSPECIFIED = 0;
+  IMPORT_FILE_STATE_PENDING = 1;
+  IMPORT_FILE_STATE_RUNNING = 2;
+  IMPORT_FILE_STATE_SUCCEEDED = 3;
+  IMPORT_FILE_STATE_SKIPPED = 4;
+  IMPORT_FILE_STATE_RETRYABLE_FAILED = 5;
+  IMPORT_FILE_STATE_PERMANENT_FAILED = 6;
+}
+
+// Absent message = unsupported/unavailable diagnostics. Within a present message, a missing
+// counter is unknown, not zero. Stable machine keys, nonnegative counts, no paths or free text.
+// Includes local-skip reasons from KnowTrace #60 (PDF pages/PPT shapes); key registry is owned
+// by the engine and may grow without changing protobuf. Do not retry successful files just
+// because a diagnostic reports skipped content.
+message Diagnostics {
+  map<string, uint64> counters = 1;
+}
+
+message GetRunRequest {
+  // ID of this read operation; target_request_id identifies the original Answer call.
+  string request_id = 1;
+  string workspace_id = 2;
+  string target_request_id = 3;
+}
+
+message GetRunResponse {
+  RunRecord run = 1;
+}
+
+// Frozen observations, never reconstructed from the current index. Access requires the same
+// workspace scope as Answer; raw responses/evidence are not exposed in errors or ordinary logs.
+// Retention is engine policy; missing/expired/out-of-scope runs return NOT_FOUND. Deleted source
+// => FAILED_PRECONDITION/RUN_SOURCE_REMOVED, no record body. Changed/moved source => preserve
+// the snapshot, recompute Citation.review_required on read. Never resurrect deleted text.
+message RunRecord {
+  string request_id = 1;
+  string workspace_id = 2;
+  RunState state = 3;
+  AnswerRequest request = 4;
+  AnswerResult result = 5;
+  repeated ModelCall model_calls = 6;
+  repeated TraceStage trace = 7;
+  EngineError error = 8;
+  google.protobuf.Timestamp started_at = 9;
+  google.protobuf.Timestamp finished_at = 10;
+}
+
+enum RunState {
+  RUN_STATE_UNSPECIFIED = 0;
+  RUN_STATE_RUNNING = 1;
+  RUN_STATE_SUCCEEDED = 2;
+  RUN_STATE_FAILED = 3;
+  RUN_STATE_CANCELED = 4;
+  RUN_STATE_TIMED_OUT = 5;
+}
+
+message ModelCall {
+  string call_id = 1;
+  string stage = 2;
+  // True means a complete captured evidence set (possibly empty); false means unavailable.
+  // Planning calls: true with empty sent_evidence (no E evidence was sent). Generation: all
+  // actually sent S segments, after whole-E-group trimming without renumbering. Support checks:
+  // only the S segments cited by the claim being checked. Fallback itself is not a model call.
+  bool evidence_captured = 3;
+  repeated Evidence sent_evidence = 4;
+  // Actual received response body, not reserialized parsed JSON. Absent means not captured/not
+  // received, distinct from a captured empty response. #22 adds per-call recording.
+  optional string raw_response = 5;
+  // call_id equals this ModelCall.call_id. Preserve provider/model identity even when token
+  // counts are unavailable (source UNSPECIFIED and optional counts absent).
+  ModelUsage usage = 6;
+}
+
+message Evidence {
+  // v0 run-wide E*.S* identifier, assigned once at final generation and reused in support checks.
+  // S segments are <=900 code points, not necessarily sentences; IDs may have gaps.
+  string evidence_id = 1;
+  string text = 2;
+  // Empty for agent reading windows (and future web snapshots).
+  string chunk_id = 3;
+  Source source = 4;
+  EvidenceAnchor anchor = 5;
+}
+
+message TraceStage {
+  string name = 1;
+  google.protobuf.Duration elapsed = 2;
+  optional uint32 step = 3;
+  string call_id = 4;
+  EngineError error = 5;
+}

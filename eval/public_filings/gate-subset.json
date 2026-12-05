@@ -1,0 +1,91 @@
+{
+  "protocol": "public-gate-subset-v1",
+  "rule": "regression split only; per question type the 2 lowest-numbered questions; plus every regression question whose strict outcome differs among the baseline repetitions of either strategy",
+  "candidates_file_sha256": "b5df40353aa5870237c2117b8ba7109645c7d1a40e63627e4781909e3acd37e1",
+  "review": "cloud-review-terra-v3.json",
+  "baseline_runs": [
+    "baseline-20261031-110017-78164bb5-regression-support-off",
+    "baseline-20261031-111255-c8996d85-regression-support-off",
+    "baseline-20261031-113941-5be36f08-regression-support-off",
+    "baseline-20261031-115431-81b9195b-regression-support-off",
+    "baseline-20261031-122206-07e4bc51-regression-support-off",
+    "baseline-20261031-123532-f1b629c7-regression-support-off"
+  ],
+  "baseline_review_sha256": [
+    "129bc629344711ecd4fbdc629f350716681ab2a69aa814c9bf35f049e2eebf58",
+    "44f615d0ac2ce06fa56bca9c6c5c8a653dbb0a7bd2b14c489d14f477ff634beb",
+    "89874d31a298166cf2b4aa3f1952d70f8ab1a7b57a53e0869882e105a672a317",
+    "a614782de737ebe361f99811fc30020167dd73fc23409e45cd491428fc46ca79",
+    "f4abb37aa7246bb3715fe3f74e0da6832dac07c345c7ddf4d80d86b26435e1ee",
+    "fce3c8c72ec26393099947ef98f27e2bed7308eae453d3e8c57b17b839b35b08"
+  ],
+  "repetitions": {
+    "agent": 3,
+    "fixed": 3
+  },
+  "by_type": {
+    "cross_document": [
+      "q07",
+      "q09"
+    ],
+    "cross_period": [
+      "q02",
+      "q07"
+    ],
+    "fact": [
+      "q01",
+      "q05"
+    ],
+    "insufficient": [
+      "q09",
+      "q10"
+    ],
+    "table_value": [
+      "q03",
+      "q04"
+    ]
+  },
+  "unstable": [
+    "q01",
+    "q06",
+    "q12",
+    "q17",
+    "q19",
+    "q20",
+    "q21",
+    "q27",
+    "q28",
+    "q41",
+    "q43",
+    "q44",
+    "q46",
+    "q59",
+    "q61",
+    "q63"
+  ],
+  "case_ids": [
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q09",
+    "q10",
+    "q12",
+    "q17",
+    "q19",
+    "q20",
+    "q21",
+    "q27",
+    "q28",
+    "q41",
+    "q43",
+    "q44",
+    "q46",
+    "q59",
+    "q61",
+    "q63"
+  ]
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资料管理 · KnowTrace</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/design-tokens.css">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/theme.js"></script>
+  <script src="/assets/library-view.js" defer></script>
+  <script src="/assets/library.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#document-search">跳到资料搜索</a>
+    <aside class="sidebar" aria-label="工作台导航">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><img class="mark-light" src="/assets/knowtrace-mark-light.svg" alt=""><img class="mark-dark" src="/assets/knowtrace-mark-dark.svg" alt=""></span><div>KnowTrace<small>让答案有据可查</small></div></div>
+    <button class="nav-toggle secondary-button" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar-content">导航</button>
+    <div id="sidebar-content" class="sidebar-content">
+    <div class="sidebar-section">工作台</div>
+    <nav class="workspace-nav" aria-label="工作台页面">
+      <a class="nav-link" href="/"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="m7 18-3 3v-4M7 8h10M7 12h6"/></svg> 知识问答</a>
+      <a class="nav-current" href="/library" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v16H4zM10 6h5v14h-5M16 4l4-1 3 16-4 1z"/></svg> 资料管理</a>
+      <a class="nav-link" href="/maintenance"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3 1-2h4l1 2 3 2 2 1v4l-2 1-1 3v2l-3 2-2-1-3 1-3-2v-3l-2-2-2-1V6l2-1 3-2z"/><circle cx="12" cy="10" r="3"/></svg> 设置与维护</a>
+      <a class="nav-link" href="/network"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg> 网页搜索设置</a>
+    </nav>
+    <div class="sidebar-bottom">KnowTrace · 可核对的知识问答</div>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>工作台 <span class="breadcrumb" aria-hidden="true">/</span> 资料管理</span><button type="button" class="theme-toggle" data-theme-toggle aria-label="切换到深色" title="切换到深色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14z"/></svg></button></header>
+    <main class="library-workspace">
+      <section class="intro"><h1>资料管理</h1><p id="document-count">正在读取资料…</p></section>
+      <p hidden id="library-qa-note" class="answer-note">检索数据建立后，可前往知识问答查询已导入资料。</p>
+      <section class="service-panel" aria-label="资料管理状态"><div class="service-copy"><span class="status-dot" aria-hidden="true"></span><div><strong id="library-title">正在读取资料库</strong><p id="library-status" role="status" aria-live="polite">请稍候。</p></div></div></section>
+      <div id="library-error" class="failure" role="alert" hidden></div>
+      <p id="library-notice" class="operation-notice" role="status" hidden></p>
+      <section id="import-progress" class="import-progress" role="status" hidden><strong id="import-progress-title"></strong><span id="import-progress-count"></span><progress id="import-progress-bar" max="100"></progress><button id="progress-detail" type="button" class="secondary-button">查看详情</button><button id="progress-stop" type="button" class="secondary-button">停止</button></section>
+      <div class="library-toolbar"><label class="sr-only" for="document-search">搜索资料名称</label><input id="document-search" type="search" maxlength="200" placeholder="搜索资料名称"><div class="document-filters" aria-label="资料状态"><button type="button" data-status-filter="all" aria-pressed="true">全部</button><button type="button" data-status-filter="usable" aria-pressed="false">可用</button><button type="button" data-status-filter="attention" aria-pressed="false">需要处理</button></div></div>
+      <p id="import-disabled-reason" class="library-hint" hidden></p>
+      <section id="job-detail-panel" class="library-card" hidden aria-labelledby="job-detail-title"><div class="library-heading"><h2 id="job-detail-title" tabindex="-1">逐文件进度</h2><button id="close-job-detail" type="button" class="text-button">收起</button></div><div id="job-detail" class="file-list"></div></section>
+      <div id="bulk-actions" class="bulk-actions" hidden><strong id="bulk-count"></strong><button id="bulk-edit" type="button" class="secondary-button">编辑属性</button><button id="bulk-remove" type="button" class="danger-button">从知识库移除</button><button id="bulk-cancel" type="button" class="secondary-button">取消选择</button></div>
+      <section id="library-content" class="library-content" aria-label="资料列表与详情">
+        <div class="library-main">
+        <div class="document-table-panel"><table class="document-table"><thead><tr><th><input id="select-documents" type="checkbox" aria-label="选择本页全部资料" title="全选本页"></th><th>名称</th><th>状态</th><th>项目 / 阶段</th><th>最近导入</th><th><span class="sr-only">操作</span></th></tr></thead><tbody id="documents"></tbody></table><div class="library-pagination"><button id="previous-documents" type="button" class="text-button" disabled>上一页</button><span id="document-page"></span><button id="next-documents" type="button" class="text-button" disabled>下一页</button></div></div>
+        <div class="library-bottom"><button id="removed-records" type="button" class="inline-button">已移除记录</button><p id="removed-note" class="library-hint" hidden>这里只查看移除记录；原文和旧引用保持不可访问，不能在这里恢复资料。</p></div>
+        <details id="import-history" class="import-history"><summary id="jobs-title">导入记录</summary><div id="import-jobs"></div></details>
+        <details class="startup-help"><summary>关于资料管理</summary><p>资料通过命令行导入。这里可以查看资料、编辑属性、继续未完成的任务或停止当前任务。</p><p>从知识库移除不删除原文件，旧引用停止展示。设置与维护提供检索修复、重复资料检查和运行资源摘要。</p></details>
+        </div>
+        <aside id="document-drawer" class="document-drawer" aria-labelledby="document-drawer-name" hidden><div class="library-heading"><h2 id="document-drawer-name" tabindex="-1"></h2><button id="drawer-close" type="button" class="secondary-button" aria-label="关闭资料详情">×</button></div><p id="drawer-info" class="library-hint"></p><div id="drawer-error-details" tabindex="-1"></div><form id="drawer-metadata"><h3>资料属性</h3><p class="library-hint">你填写的分类，不会改写原文件或改变问答范围。</p><label for="doc-project_name">项目名称</label><input id="doc-project_name" maxlength="120"><label for="doc-report_type">报告类型</label><input id="doc-report_type" maxlength="120"><label for="doc-project_stage">项目阶段</label><input id="doc-project_stage" maxlength="120"><details><summary>更多属性</summary><label for="doc-document_date">日期</label><input id="doc-document_date" type="date"><label for="doc-business_version">业务版本</label><input id="doc-business_version" maxlength="120"></details><div class="drawer-actions"><button id="doc-save" type="submit" class="primary-button">保存属性</button><button id="doc-cancel" type="button" class="secondary-button">取消编辑</button></div></form><button id="drawer-remove" type="button" class="danger-button">从知识库移除</button></aside>
+      </section>
+      <dialog id="remove-dialog" class="library-dialog" aria-labelledby="remove-title" hidden><h2 id="remove-title"></h2><details><summary>查看所选资料</summary><ul id="remove-names"></ul></details><ul><li>之后的问答不再使用这些资料</li><li>你电脑上的原文件不会被删除</li><li>引用过它们的旧回答将无法再查看原文</li></ul><p id="remove-estimate" class="library-hint"></p><div class="dialog-actions"><button id="remove-cancel" type="button" class="secondary-button">取消</button><button id="remove-confirm" type="button" class="danger-button">确认移除</button></div></dialog>
+      <dialog id="metadata-dialog" class="library-dialog" aria-labelledby="batch-title" hidden><form id="batch-form"><h2 id="batch-title"></h2><p>只修改勾选的字段；其余保留各资料原值。勾选后留空会清空该字段。</p><label class="consent"><input id="apply-project_name" type="checkbox">修改项目名称</label><input id="batch-project_name" aria-label="批量项目名称" maxlength="120" disabled><label class="consent"><input id="apply-report_type" type="checkbox">修改报告类型</label><input id="batch-report_type" aria-label="批量报告类型" maxlength="120" disabled><label class="consent"><input id="apply-project_stage" type="checkbox">修改项目阶段</label><input id="batch-project_stage" aria-label="批量项目阶段" maxlength="120" disabled><details><summary>更多属性</summary><label class="consent"><input id="apply-document_date" type="checkbox">修改日期</label><input id="batch-document_date" aria-label="批量日期" type="date" disabled><label class="consent"><input id="apply-business_version" type="checkbox">修改业务版本</label><input id="batch-business_version" aria-label="批量业务版本" maxlength="120" disabled></details><div class="dialog-actions"><button id="batch-cancel" type="button" class="secondary-button">取消</button><button id="batch-save" type="submit" class="primary-button">保存所选属性</button></div></form></dialog>
+      <noscript><p class="failure">请启用 JavaScript 后刷新页面。</p></noscript>
+      <footer class="page-footer">使用已导入资料 · 模型服务由运行配置指定</footer>
+    </main>
+  </div>
+</body>
+</html>

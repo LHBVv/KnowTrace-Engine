@@ -1,0 +1,103 @@
+{
+ "protocol": "bad-case-trace-v1",
+ "pool_turns": 56,
+ "regression_turns": 175,
+ "rows": [
+  {
+   "case": "b01",
+   "from_case": "m14",
+   "source_layer": "retrieval",
+   "review_round1": "revise",
+   "review_round2": "pass",
+   "entered": true
+  },
+  {
+   "case": "b02",
+   "from_case": "m19",
+   "source_layer": "retrieval",
+   "review_round1": "pass",
+   "review_round2": "pass",
+   "entered": true
+  },
+  {
+   "case": "b03",
+   "from_case": "m24",
+   "source_layer": "retrieval",
+   "review_round1": "pass",
+   "review_round2": "pass",
+   "entered": true
+  },
+  {
+   "case": "b04",
+   "from_case": "m26",
+   "source_layer": "retrieval",
+   "review_round1": "pass",
+   "review_round2": "pass",
+   "entered": true
+  },
+  {
+   "case": "b05",
+   "from_case": "a08",
+   "source_layer": "unused",
+   "review_round1": "pass",
+   "review_round2": "pass",
+   "entered": true
+  },
+  {
+   "case": "b06",
+   "from_case": "a05",
+   "source_layer": "protocol",
+   "review_round1": "revise",
+   "review_round2": "revise",
+   "entered": false
+  },
+  {
+   "case": "b07",
+   "from_case": "q17",
+   "source_layer": "unused",
+   "review_round1": "revise",
+   "review_round2": "pass",
+   "entered": true
+  },
+  {
+   "case": "b08",
+   "from_case": "a11",
+   "source_layer": "protocol",
+   "review_round1": "pass",
+   "review_round2": "pass",
+   "entered": true
+  },
+  {
+   "case": "b09",
+   "from_case": "a13",
+   "source_layer": "unused",
+   "review_round1": "revise",
+   "review_round2": "pass",
+   "entered": true
+  },
+  {
+   "case": "b10",
+   "from_case": "q68",
+   "source_layer": "conclusion",
+   "review_round1": "pass",
+   "review_round2": "pass",
+   "entered": true
+  },
+  {
+   "case": "b11",
+   "from_case": "q01",
+   "source_layer": "conclusion",
+   "review_round1": "revise",
+   "review_round2": "pass",
+   "entered": true
+  },
+  {
+   "case": "b12",
+   "from_case": "c04",
+   "source_layer": "conclusion",
+   "review_round1": "pass",
+   "review_round2": "pass",
+   "entered": true
+  }
+ ]
+}

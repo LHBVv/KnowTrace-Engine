@@ -1,0 +1,20 @@
+{
+ "protocol": "corrections-questions-v1",
+ "note": "K7.5 #114: figures printed only in charts of public filings, read off the page by eye. 'current' is the figure on the chart; 'stale' holds a figure the vision model is known to misread. e11, e13 and e14 are traps: dense or misread charts. Scored by program, no judge.",
+ "cases": [
+  {"id": "e01", "kind": "chart_simple", "company": "宁德时代", "question": "宁德时代招股说明书中，2017 年动力电池市场份额（销量）图表里宁德时代的份额是多少？", "current": [27], "stale": []},
+  {"id": "e02", "kind": "chart_simple", "company": "宁德时代", "question": "宁德时代招股说明书的 2017 年动力电池市场份额图表中，比亚迪的份额是多少？", "current": [16], "stale": []},
+  {"id": "e03", "kind": "chart_simple", "company": "宁德时代", "question": "宁德时代招股说明书中，2017 年四季度我国新能源汽车产量是多少辆？", "current": [370000], "stale": []},
+  {"id": "e04", "kind": "chart_simple", "company": "宁德时代", "question": "宁德时代招股说明书中，2016 年二季度我国新能源汽车产量是多少辆？", "current": [114337], "stale": []},
+  {"id": "e05", "kind": "chart_simple", "company": "宁德时代", "question": "宁德时代招股说明书中，2017 年我国动力电池出货量是多少 MWh？", "current": [44500], "stale": []},
+  {"id": "e06", "kind": "chart_simple", "company": "宁德时代", "question": "宁德时代招股说明书中，2016 年公司储能系统销量是多少 MWh？", "current": [14.6], "stale": []},
+  {"id": "e07", "kind": "chart_simple", "company": "宁德时代", "question": "宁德时代招股说明书中，2016 年我国储能锂电池产量是多少 MWh？", "current": [3120], "stale": []},
+  {"id": "e08", "kind": "chart_simple", "company": "海康威视", "question": "海康威视招股说明书中，2012 年全球网络视频监控系统市场预测销售额是多少亿美元？", "current": [58.108], "stale": []},
+  {"id": "e09", "kind": "chart_simple", "company": "海康威视", "question": "海康威视招股说明书中，2010 年全球网络视频监控系统市场预测增长率是多少？", "current": [38], "stale": []},
+  {"id": "e10", "kind": "chart_simple", "company": "海康威视", "question": "海康威视招股说明书中，IP 摄像机 2007 年的平均利润率是多少？", "current": [19], "stale": []},
+  {"id": "e11", "kind": "chart_trap", "company": "海康威视", "question": "海康威视招股说明书中，红外摄像机 2007 年的平均利润率是多少？", "current": [13], "stale": [15]},
+  {"id": "e12", "kind": "chart_simple", "company": "海康威视", "question": "海康威视招股说明书中，门禁产品 2005-2007 年产值平均增长率是多少？", "current": [16], "stale": []},
+  {"id": "e13", "kind": "chart_trap", "company": "海康威视", "question": "海康威视 2026 年 6 月投资者关系活动记录中，2023 年的研发费用是多少亿元？", "current": [114], "stale": []},
+  {"id": "e14", "kind": "chart_trap", "company": "海康威视", "question": "海康威视 2026 年 6 月投资者关系活动记录中，2021 年的净利润是多少亿元？", "current": [175], "stale": []}
+ ]
+}

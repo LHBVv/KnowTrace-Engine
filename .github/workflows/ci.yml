@@ -1,0 +1,174 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: quality (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Dev pushes run on Linux. PRs, main pushes and manual runs also cover Windows.
+        os: ${{ fromJSON(github.event_name == 'push' && github.ref == 'refs/heads/dev' && '["ubuntu-24.04"]' || '["ubuntu-24.04", "windows-2025"]') }}
+    runs-on: ${{ matrix.os }}
+    # The default pytest run alone takes about 7.5 minutes locally and longer
+    # on hosted Windows runners; 15 minutes cancelled every run (#33).
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      UV_NO_ENV_FILE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      ANONYMIZED_TELEMETRY: "false"
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: "0.11.26"
+          python-version: "3.12"
+          enable-cache: false
+      - name: Check tracked files before installing project dependencies
+        run: uv run --no-project --no-env-file --python 3.12 python -B scripts/check_repository.py --all
+      - name: Install locked base and development dependencies
+        run: uv sync --locked --no-default-groups --group dev
+      - name: Lint
+        run: uv run --no-sync --no-env-file ruff check src tests scripts
+      - name: Check formatting
+        run: uv run --no-sync --no-env-file ruff format --check src tests scripts
+      # The committed modules under src/knowtrace/ must be exactly what the pinned
+      # grpcio-tools generates from the read-only contract copy in proto/ (#22).
+      - name: Check generated contract code
+        run: uv run --no-sync --no-env-file python -B scripts/check_proto_codegen.py
+      # pyright checks the Linux deployment target once; the platform is pinned in
+      # pyproject.toml, so a Windows run would report the same (#52).
+      - name: Type-check (pyright, basic mode)
+        if: runner.os == 'Linux'
+        run: uv run --no-sync --no-env-file pyright
+      - name: Run tests without models
+        if: runner.os != 'Linux'
+        run: uv run --no-sync --no-env-file python -m pytest
+      # Coverage is a downloadable report, not a gate, measured once on Linux (#52).
+      - name: Run tests without models, with coverage
+        if: runner.os == 'Linux'
+        run: >-
+          uv run --no-sync --no-env-file python -m pytest --cov --cov-report=term
+          --cov-report=xml:coverage.xml --cov-report=html:coverage-html
+      - name: Upload the coverage report
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-report
+          path: |
+            coverage.xml
+            coverage-html/
+          retention-days: 14
+          if-no-files-found: warn
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned DOM test tooling
+        run: npm install --global pnpm@11.19.0 --ignore-scripts --no-audit --no-fund
+      - name: Install locked DOM test dependencies
+        run: pnpm --dir tests/web install --frozen-lockfile --ignore-scripts
+      - name: Run page interaction checks without a browser or models
+        run: pnpm --dir tests/web test
+
+  # Every locked package (all platforms, extras and groups) against known vulnerabilities,
+  # with the locked pip-audit only (#55). Fails the run like the other jobs; advisories
+  # accepted after review are listed with their reasons in scripts/audit_dependencies.py.
+  # A new advisory can turn it red without a code change: upgrade, or accept with a reason.
+  # The storage tests again on PostgreSQL (#46); the rest of the suite does not touch the database.
+  postgres:
+    name: storage on PostgreSQL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.6-pg16
+        env:
+          POSTGRES_USER: knowtrace
+          POSTGRES_PASSWORD: knowtrace-ci
+          POSTGRES_DB: knowtrace
+          POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U knowtrace -d knowtrace" --health-interval 5s
+          --health-timeout 3s --health-retries 20
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      UV_NO_ENV_FILE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      ANONYMIZED_TELEMETRY: "false"
+      KNOWTRACE_TEST_DATABASE_URL: postgresql://knowtrace:knowtrace-ci@127.0.0.1:5432/knowtrace
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: "0.11.26"
+          python-version: "3.12"
+          enable-cache: false
+      - name: Install locked base, development and PostgreSQL dependencies
+        run: uv sync --locked --no-default-groups --group dev --extra postgres
+      - name: Run the PostgreSQL tests
+        run: uv run --no-sync --no-env-file python -m pytest tests/test_postgres_storage.py tests/test_postgres_index.py
+      - name: Run the storage tests on PostgreSQL
+        env:
+          KNOWTRACE_TEST_BACKEND: postgres
+        run: >-
+          uv run --no-sync --no-env-file python -m pytest
+          tests/test_catalog.py
+          tests/test_catalog_read_port.py
+          tests/test_corpus.py
+          tests/test_conversations.py
+          tests/test_import_pipeline.py
+          tests/test_library.py
+          tests/test_library_batch.py
+          tests/test_library_qa.py
+          tests/test_library_storage_port.py
+          tests/test_m2_maintenance.py
+          tests/test_maintenance_api.py
+          tests/test_zip_import.py
+          tests/test_import_skipped_content.py
+          tests/test_project_metadata.py
+
+  audit:
+    name: dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      UV_NO_ENV_FILE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: "0.11.26"
+          python-version: "3.12"
+          enable-cache: false
+      - name: Install the locked audit tool only
+        run: uv sync --locked --only-group audit
+      - name: Audit every locked package
+        run: uv run --no-sync --no-env-file python -B scripts/audit_dependencies.py

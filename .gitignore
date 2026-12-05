@@ -1,0 +1,74 @@
+# 本地数据目录与原始文档
+data/
+*.pdf
+*.docx
+*.pptx
+*.xlsx
+
+# ── 密钥 ──
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ── 向量库与缓存 ──
+chroma/
+*.db
+*.sqlite3
+.cache/
+storage/
+# 仅放行存储层 Python 源码；运行数据目录继续忽略。
+!src/kb_agent/storage/
+src/kb_agent/storage/*
+!src/kb_agent/storage/*.py
+
+# ── Python ──
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# Coverage data and reports (pytest --cov, #52).
+.coverage
+.coverage.*
+coverage.xml
+coverage-html/
+htmlcov/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 页面交互测试的开发依赖；应用运行不需要 Node.js。
+node_modules/
+
+# ── 编辑器与系统 ──
+.idea/
+.vscode/
+.DS_Store
+
+# ── 本地临时 ──
+*.log
+tmp/
+scratch/
+# 本地工作区锁
+/.agent-lock
+
+# 本地运行产物与附件
+output/
+
+# 本地笔记与配置
+/PROJECT_LEARNING.local.md
+/CLAUDE.local.md
+
+# 未跟踪的开发文档
+/AGENTS.md
+/CLAUDE.md
+/DEVELOPMENT.md
+/HANDOFF.md
+/ROADMAP.md
+/TEXTBOOK_AI.local.md
+/TEXTBOOK_GO.local.md
+/textbooks/
+
+# Local tool-managed worktrees.
+.claude/worktrees/

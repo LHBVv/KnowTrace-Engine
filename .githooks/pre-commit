@@ -1,0 +1,9 @@
+#!/bin/sh
+# Inspect the index only. Do not stage files or modify the working tree.
+repo_root=$(git rev-parse --show-toplevel) || exit 1
+cd "$repo_root" || exit 1
+if [ ! -x .venv/Scripts/python.exe ]; then
+    echo "Repository guard needs the project environment: uv sync --locked --extra local --python 3.12" >&2
+    exit 1
+fi
+exec .venv/Scripts/python.exe -B scripts/check_repository.py --staged

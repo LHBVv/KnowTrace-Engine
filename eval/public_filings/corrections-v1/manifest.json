@@ -1,0 +1,316 @@
+{
+ "protocol": "corrections-manifest-v1",
+ "source": "cninfo.com.cn public disclosure",
+ "filings": [
+  {
+   "code": "688017",
+   "company": "绿的谐波",
+   "date": "2026-10-31",
+   "title": "2026年第三季度报告",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225648782.PDF",
+   "bytes": 199162,
+   "sha256": "c75fb1c3a4609ee9ce6f7d8cc41bd6be7d320d102dc7fa93fbff61918ac1d711"
+  },
+  {
+   "code": "688017",
+   "company": "绿的谐波",
+   "date": "2026-11-03",
+   "title": "关于2026年第三季度报告的更正公告",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-11-03/1225653400.PDF",
+   "bytes": 99617,
+   "sha256": "3b8e64a19292249314bb96e71645a84d2be40edeb83e4291efbff160022194d3"
+  },
+  {
+   "code": "688017",
+   "company": "绿的谐波",
+   "date": "2026-11-03",
+   "title": "2026年第三季度报告（更正后）",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-11-03/1225653402.PDF",
+   "bytes": 199648,
+   "sha256": "e2ae50507cf8664bb60caef1007d22c6fdd0ee6cf7ce7ce237e0ac6aec1797dd"
+  },
+  {
+   "code": "600152",
+   "company": "维科技术",
+   "date": "2026-10-30",
+   "title": "维科技术2026年第三季度报告",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225642213.PDF",
+   "bytes": 211722,
+   "sha256": "cfb571d39d4b17f0432fe8460fa65e08f3b157b84fd370a8aa57fdf5921c60ef"
+  },
+  {
+   "code": "600152",
+   "company": "维科技术",
+   "date": "2026-10-31",
+   "title": "维科技术关于《维科技术2026年第三季度报告》的更正公告",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225648904.PDF",
+   "bytes": 94125,
+   "sha256": "58abd7d6ac3fc0033ce23570d0504a2aceb3ce58cfcaa7f7a5f96e5e2592a497"
+  },
+  {
+   "code": "600152",
+   "company": "维科技术",
+   "date": "2026-10-31",
+   "title": "维科技术2026年第三季度报告（更正后）",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225648899.PDF",
+   "bytes": 212188,
+   "sha256": "2c84c2c894f9d6e20289a2740cc49c6b8f154e4cf79daca5d159d6b69a071aca"
+  },
+  {
+   "code": "300482",
+   "company": "万孚生物",
+   "date": "2025-08-20",
+   "title": "2025年半年度报告",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2025-08-20/1224516909.pdf",
+   "bytes": 3962935,
+   "sha256": "a6cc0cd93e8472a35188b88abc9acdae486eebf5f9112be53865e9b654b943c8"
+  },
+  {
+   "code": "300482",
+   "company": "万孚生物",
+   "date": "2025-09-23",
+   "title": "关于2025年半年度报告的更正公告",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2025-09-23/1224676308.PDF",
+   "bytes": 86138,
+   "sha256": "bac0c7db202ce8ce755f31749772d5a14618e735d0d7b8f61da0d37a8fc0d35c"
+  },
+  {
+   "code": "300482",
+   "company": "万孚生物",
+   "date": "2025-09-23",
+   "title": "广州万孚生物技术股份有限公司2025年半年度报告（更正后）",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2025-09-23/1224676309.PDF",
+   "bytes": 1402432,
+   "sha256": "28bfa779e93cc70bd2e1e69b45ca01bf4b986fba18db23c4c8c874c56ed99ebf"
+  },
+  {
+   "code": "603985",
+   "company": "恒润股份",
+   "date": "2026-03-26",
+   "title": "江阴市恒润重工股份有限公司2025年年度报告",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225031374.PDF",
+   "bytes": 1564314,
+   "sha256": "ca0e80d16b246c36ef6da4db7fb1f909a6efbf7ebd0d977b7866c4c700baf28c"
+  },
+  {
+   "code": "603985",
+   "company": "恒润股份",
+   "date": "2026-10-31",
+   "title": "江阴市恒润重工股份有限公司关于前期会计差错更正的公告",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225648552.PDF",
+   "bytes": 107998,
+   "sha256": "47902660d85dec4c2151da32d7d28886b8a5e229ddc908858c60d6d02ea6433b"
+  },
+  {
+   "code": "603985",
+   "company": "恒润股份",
+   "date": "2026-10-31",
+   "title": "江阴市恒润重工股份有限公司关于前期会计差错更正后的财务报表及相关附注",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225648539.PDF",
+   "bytes": 351405,
+   "sha256": "0611115c86eed2421957414a362cb9ee0cca648f50b8dbfb2bf6c00b95105555"
+  },
+  {
+   "code": "688196",
+   "company": "卓越新能",
+   "date": "2026-08-26",
+   "title": "卓越新能2026年半年度报告",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501919.PDF",
+   "bytes": 1126001,
+   "sha256": "8ed3d24c13721de401785fb04ebcf152689a5c6e81448aec5289ba10a544319b"
+  },
+  {
+   "code": "688196",
+   "company": "卓越新能",
+   "date": "2026-10-31",
+   "title": "卓越新能关于前期会计差错更正的公告",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225647891.PDF",
+   "bytes": 129970,
+   "sha256": "ca674b1f7f7558e484cadd071816b1644816ebd9f0c820ee52ee5c7a51e472d3"
+  },
+  {
+   "code": "688196",
+   "company": "卓越新能",
+   "date": "2026-10-31",
+   "title": "卓越新能2026年半年度报告（更正版）",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225647852.PDF",
+   "bytes": 1126161,
+   "sha256": "169309d3e7eb2b03e4abd34a6f3369fc903c3b7afd630802710ddd69ddf08328"
+  },
+  {
+   "code": "300600",
+   "company": "国瑞科技",
+   "date": "2026-04-03",
+   "title": "2025年年度报告",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-03/1225076071.PDF",
+   "bytes": 1087164,
+   "sha256": "11105d30235cb912b2e52ad0c8d4f685aefd987050cb9f9c947133a20a30a36d"
+  },
+  {
+   "code": "300600",
+   "company": "国瑞科技",
+   "date": "2026-10-30",
+   "title": "关于前期会计差错更正及追溯调整的公告",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645726.PDF",
+   "bytes": 153474,
+   "sha256": "eb35db8716bd95bc643970bcbcd951bbbd58ae1439eddbd645e909f7e04a19e8"
+  },
+  {
+   "code": "300600",
+   "company": "国瑞科技",
+   "date": "2026-10-30",
+   "title": "关于前期会计差错更正后的财务报表及相关附注",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645727.PDF",
+   "bytes": 510173,
+   "sha256": "dd8d1c51a3327a05b8aea3026dda2abe32a41ac075a38095a4093864dde3abe7"
+  },
+  {
+   "code": "603939",
+   "company": "益丰药房",
+   "date": "2026-04-23",
+   "title": "益丰药房2025年年度报告",
+   "kind": "C 口径",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225151847.PDF",
+   "bytes": 1866340,
+   "sha256": "476ba22b30fb008e1dfcd7a1c0971f1c894b0939064a715f9eb6c1a1e1ad4704"
+  },
+  {
+   "code": "603939",
+   "company": "益丰药房",
+   "date": "2026-08-28",
+   "title": "益丰药房2026年半年度报告",
+   "kind": "C 口径",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519720.PDF",
+   "bytes": 1458908,
+   "sha256": "fcedc801a3429dcbd66be5108a97ee782c51f81322c0f59f17dc20429845491f"
+  },
+  {
+   "code": "603939",
+   "company": "益丰药房",
+   "date": "2026-10-30",
+   "title": "益丰药房关于会计政策变更及非经常性损益更正的公告",
+   "kind": "C 口径",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225640407.PDF",
+   "bytes": 146044,
+   "sha256": "edd19616edf91cf0530161e113aba9794fd4abef76fb452ee12bae8a11b58746"
+  },
+  {
+   "code": "603939",
+   "company": "益丰药房",
+   "date": "2026-10-30",
+   "title": "天健会计师事务所（特殊普通合伙）关于益丰大药房连锁股份有限公司非经常性损益更正情况的鉴证报告",
+   "kind": "C 口径",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225640405.PDF",
+   "bytes": 2726187,
+   "sha256": "2e1bff412524d6b55cb9ae4257ce938beb82b6d95dc22e8ca0802c6681ba4eb9"
+  },
+  {
+   "code": "300482",
+   "company": "万孚生物",
+   "date": "2026-01-09",
+   "title": "广州万孚生物技术股份有限公司2025年度业绩预告",
+   "kind": "D 预告修正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-01-09/1224927084.PDF",
+   "bytes": 103431,
+   "sha256": "9afbaef0dc0fc64dae05c4af15bdb774273000f2b0c32d7434a3fca496a2468c"
+  },
+  {
+   "code": "300482",
+   "company": "万孚生物",
+   "date": "2026-01-30",
+   "title": "广州万孚生物技术股份有限公司2025年度业绩预告修正公告",
+   "kind": "D 预告修正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-01-30/1224959123.PDF",
+   "bytes": 69588,
+   "sha256": "d44a606ffe9146c75106c242fa192d41cf158de2275280b03a5bcf2e3c514184"
+  },
+  {
+   "code": "300482",
+   "company": "万孚生物",
+   "date": "2026-04-23",
+   "title": "2025年年度报告",
+   "kind": "D 预告修正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225149589.PDF",
+   "bytes": 4863031,
+   "sha256": "0c9b53bcde732a24061570d38b035164b294ec9a2fd4eae94d6ddba450c79bfa"
+  },
+  {
+   "code": "300068",
+   "company": "南都电源",
+   "date": "2026-01-30",
+   "title": "2025年年度业绩预告",
+   "kind": "D 预告修正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-01-30/1224957936.PDF",
+   "bytes": 78005,
+   "sha256": "05dbb863cf0365ac54e80a76ed9d4433677a1ae17e7367cb74e9a6446d3feb28"
+  },
+  {
+   "code": "300068",
+   "company": "南都电源",
+   "date": "2026-04-24",
+   "title": "2025年年度业绩预告修正公告",
+   "kind": "D 预告修正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225184203.PDF",
+   "bytes": 83407,
+   "sha256": "6b8a453530de9ae704e70f743e59a369ffd816ac297097880f6d18d9e2f53721"
+  },
+  {
+   "code": "300068",
+   "company": "南都电源",
+   "date": "2026-04-29",
+   "title": "2025年年度报告",
+   "kind": "D 预告修正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225251835.PDF",
+   "bytes": 6893400,
+   "sha256": "80ced799c5ac01b521228584a7caa4f2c43ed33ad08a4c35d6b1281e2146cded"
+  },
+  {
+   "code": "300463",
+   "company": "迈克生物",
+   "date": "2026-01-30",
+   "title": "2025年度业绩预告",
+   "kind": "D 预告修正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-01-30/1224959175.PDF",
+   "bytes": 121188,
+   "sha256": "701851c2ec2c1c655ba96db21e842035da47456d8fcc3e2f32ee9e944c4c355e"
+  },
+  {
+   "code": "300463",
+   "company": "迈克生物",
+   "date": "2026-04-24",
+   "title": "2025年度业绩预告修正公告",
+   "kind": "D 预告修正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225175506.PDF",
+   "bytes": 138474,
+   "sha256": "671db583af6041902ca06e468b42f38905e9b57eb7700343e27e1c4d77963552"
+  },
+  {
+   "code": "300463",
+   "company": "迈克生物",
+   "date": "2026-04-29",
+   "title": "2025年年度报告",
+   "kind": "D 预告修正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225229818.PDF",
+   "bytes": 4177222,
+   "sha256": "3fa55c0cb4993207f55d096ad2493905b76d9347b1993ceb18814f91b2dea52f"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+# The engine in Docker Compose (#23): no local model. Embedding and rerank are hosted, on the same
+# models the evaluation measured (BGE-M3, Qwen3-Reranker-0.6B, #1, #98); answers come from the
+# OpenAI-compatible service below. Keys and the database URL come from the environment.
+retrieval_profile = "qwen-rerank-v1"
+embedding_model = "bge-m3"
+# Tokenizer files only: chunking stays local, weights are not read.
+embedding_model_dir = "/models/bge-m3"
+embedding_backend = "api"
+embedding_api_base_url = "https://api.siliconflow.cn/v1"
+embedding_api_model = "BAAI/bge-m3"
+reranker_backend = "api"
+reranker_api_base_url = "https://api.siliconflow.cn/v1"
+reranker_api_model = "Qwen/Qwen3-Reranker-0.6B"
+dense_search = "exact"
+ocr = "off"
+data_dir = "/data"
+eval_output_dir = "/data/eval"
+llm_provider = "openai_compatible"
+llm_base_url = "https://api.deepseek.com"
+model_alias = "deepseek-flash"
+llm_api_key_env = "KNOWTRACE_LLM_API_KEY"
+llm_response_format = "json_object"
+llm_action_mode = "json_schema"
+llm_max_tokens_field = "max_tokens"
+llm_send_seed = false
+context_tokens = 131072
+max_output_tokens = 8192
+repair_max_tokens = 512
+llm_timeout_seconds = 180
+llm_thinking = "disabled"
+llm_input_counter = "deepseek_v41_1017"
+grpc_host = "0.0.0.0"
+grpc_workspace_id = "dev"
+grpc_knowledge_base_id = "default"
+grpc_tls_cert_file = "/tls/server.crt"
+grpc_tls_key_file = "/tls/server.key"
+grpc_import_root = "/sources"
+# #96: true only once the Server and its page understand EvidenceFound/ClaimChecked.
+grpc_checked_events = false

@@ -1,0 +1,8 @@
+{
+ "protocol": "corrections-freeze-v1",
+ "frozen_on": "2026-11-06",
+ "questions_sha256": "7f6cf956c75715110d1eb4fb3bef3edd25a44681a70f46a8d593fba0eae7f4cd",
+ "manifest_sha256": "6630d21180384e6b2e3d9c1ea07af47be0ec6af041ac3e5580ea9641a6164969",
+ "filings": 14,
+ "questions": 20
+}

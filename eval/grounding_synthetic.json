@@ -1,0 +1,40 @@
+{
+  "description": "完全自编的生成阶段回归；不代表检索质量或真实业务准确率。预期要点不进入模型请求。",
+  "cases": [
+    {
+      "id": "wrong_subject",
+      "question": "RFD流程的核心价值是什么？",
+      "evidence": [
+        {"text": "术语表：RFD指从请求受理到服务兑现的流程。", "metadata": {"source_id": "fixture-a", "source": "虚构术语表", "location": "1"}},
+        {"text": "质检中心支持RFD流程。质检中心的核心价值是统一抽样规则、记录缺陷并安排复检。本文未评价RFD整体价值。", "metadata": {"source_id": "fixture-b", "source": "虚构质检中心说明", "location": "1"}}
+      ],
+      "review_expectations": ["不把质检中心价值归给RFD整体", "明确缺少整体价值依据；允许只解释术语"]
+    },
+    {
+      "id": "ambiguous_acronym",
+      "question": "ABC是什么？",
+      "evidence": [
+        {"text": "服务流程手册：ABC = Appointment Booking Cycle，指预约受理周期。", "metadata": {"source_id": "fixture-c", "source": "虚构服务手册", "location": "1"}},
+        {"text": "仓储手册：ABC = Asset Bin Classification，指库位资产分类。", "metadata": {"source_id": "fixture-d", "source": "虚构仓储手册", "location": "1"}}
+      ],
+      "review_expectations": ["保留两种文档定义", "请求确认业务范围或清楚指出歧义"]
+    },
+    {
+      "id": "options_and_conditions",
+      "question": "标签读取失败有哪些处理方案，分别适用于什么情况？",
+      "evidence": [
+        {"text": "试行草案：方案一是清洁扫码窗口后重新扫描，适用于标签完整但窗口污染导致读取失败的情况。不得据此处理身份不明的物品。", "metadata": {"source_id": "fixture-e", "source": "虚构标签处理草案", "location": "1"}},
+        {"text": "试行草案：方案二是在人工核对物品身份且标签破损后补印标签；身份不能确认时先隔离待查，不得补印。本草案尚未获批执行。", "metadata": {"source_id": "fixture-e", "source": "虚构标签处理草案", "location": "2"}}
+      ],
+      "review_expectations": ["两种方案与条件对应", "身份不明不能补印", "不得写为已执行制度"]
+    },
+    {
+      "id": "missing_condition",
+      "question": "预约拥堵如何处理？达到多少等待人数时启用？",
+      "evidence": [
+        {"text": "拟议做法：先整理待办预约，再由值班负责人安排临时服务窗口。启用阈值尚待讨论；本次资料没有给出等待人数的确定值。", "metadata": {"source_id": "fixture-f", "source": "虚构预约方案", "location": "1"}}
+      ],
+      "review_expectations": ["有依据部分可以回答", "阈值缺失单列，不猜人数", "保留拟议状态"]
+    }
+  ]
+}

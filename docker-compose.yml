@@ -1,0 +1,77 @@
+# Development services for the engine (#23, #46). The full stack, with KnowTrace Server and the
+# web pages, is composed in the Server repository. Own project name: the Server's Compose uses
+# "knowtrace", and two Postgres volumes must not meet.
+#
+#   docker compose up -d postgres                  # the database alone
+#   python scripts/dev_grpc_cert.py                # once, for the engine's TLS port
+#   docker compose --profile engine up -d --build  # the engine, on hosted models, gRPC on 50051
+#   docker compose --profile tracing up -d jaeger  # traces at http://127.0.0.1:16686
+#
+# Needs KNOWTRACE_DB_PASSWORD; the engine also KNOWTRACE_ENGINE_TOKEN, KNOWTRACE_LLM_API_KEY,
+# KNOWTRACE_EMBEDDING_API_KEY and KNOWTRACE_RERANK_API_KEY. From the host the database is at
+# postgresql://knowtrace:<password>@127.0.0.1:5433/knowtrace.
+name: knowtrace-engine
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.6-pg16
+    environment:
+      POSTGRES_USER: knowtrace
+      POSTGRES_PASSWORD: ${KNOWTRACE_DB_PASSWORD:?set KNOWTRACE_DB_PASSWORD}
+      POSTGRES_DB: knowtrace
+      # Byte-order sorting, as SQLite's: corpus identities depend on it.
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
+    command: >-
+      postgres -c shared_buffers=1GB -c effective_cache_size=4GB -c work_mem=64MB
+      -c max_parallel_workers_per_gather=4
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    shm_size: 2gb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U knowtrace -d knowtrace"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  engine:
+    profiles: [engine]
+    build:
+      context: .
+      target: engine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      KNOWTRACE_DATABASE_URL: postgresql://knowtrace:${KNOWTRACE_DB_PASSWORD}@postgres:5432/knowtrace
+      KNOWTRACE_ENGINE_TOKEN: ${KNOWTRACE_ENGINE_TOKEN:?set KNOWTRACE_ENGINE_TOKEN}
+      KNOWTRACE_LLM_API_KEY: ${KNOWTRACE_LLM_API_KEY:-}
+      KNOWTRACE_EMBEDDING_API_KEY: ${KNOWTRACE_EMBEDDING_API_KEY:-}
+      KNOWTRACE_RERANK_API_KEY: ${KNOWTRACE_RERANK_API_KEY:-}
+    command:
+      - sh
+      - -c
+      - >-
+        cd /app/src
+        && python -m kb_agent catalog bind --data-dir /data --schema kt_engine
+        && python -m kb_agent catalog init --data-dir /data
+        && exec python -m kb_agent grpc --config /app/docker/engine.toml
+    ports:
+      - "127.0.0.1:50051:50051"
+    volumes:
+      - engine-data:/data
+      - ./.cache/models/bge-m3:/models/bge-m3:ro
+      - ./storage/grpc-tls:/tls:ro
+      - ./data/public:/sources:ro
+
+  jaeger:
+    profiles: [tracing]
+    image: jaegertracing/all-in-one:1.76.0
+    ports:
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4317:4317"
+
+volumes:
+  postgres-data:
+  engine-data:

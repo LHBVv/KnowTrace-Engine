@@ -1,0 +1,248 @@
+[project]
+name = "kb-rag-spike"
+version = "0.1.0"
+description = "Evidence-grounded retrieval and question-answering engine"
+license = "Apache-2.0 AND MIT AND MPL-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "langchain-text-splitters==1.1.2",
+    "openpyxl==3.1.5",
+    "pypdf==6.21.4",
+    "pdfplumber==0.11.10",
+    "pydantic==2.13.5",
+    "pydantic-settings==2.15.0",
+    "python-pptx==1.0.2",
+    "fastapi==0.141.1",
+    "uvicorn==0.52.4",
+    "tokenizers==0.23.2",
+    "grpcio==1.83.1",
+    "protobuf==7.36.1",
+    "grpcio-health-checking==1.83.1",
+    "grpcio-status==1.83.1",
+    # MCP server and client SDK.
+    "mcp==2.3.0",
+    # Report workflows and SQLite checkpoints.
+    "langgraph==1.2.16",
+    "langgraph-checkpoint==4.3.0",
+    "langgraph-checkpoint-sqlite==3.1.2",
+    "langgraph-sdk==0.4.8",
+    # Engine tracing, with local file and OTLP outputs.
+    "opentelemetry-api==1.45.2",
+    "opentelemetry-sdk==1.45.2",
+    "opentelemetry-exporter-otlp-proto-grpc==1.45.2",
+]
+
+[project.optional-dependencies]
+# Local retrieval and model preparation; CI does not install this extra.
+local = [
+    "chromadb==1.5.9",
+    "huggingface-hub==1.30.0",
+    "numpy==2.5.3",
+    "sentence-transformers==6.0.1",
+    "torch==2.14.0",
+    # Preserve the tokenizer runtime used by the established retrieval baseline.
+    "transformers==5.17.0",
+]
+# Optional OCR of PDF pages without a text layer (#34): RapidOCR on ONNX Runtime, CPU only,
+# with the PP-OCRv6 small detection and recognition models and the orientation classifier
+# that its wheel ships. Tables on such pages (#89): RapidLayout finds them with the CDLA
+# layout model its wheel ships, RapidTable reads rows and columns with SLANet-plus, a model
+# file kept locally (never downloaded at run time). Neither CI nor the engine image
+# installs this extra.
+ocr = [
+    "colorlog==6.12.0",
+    "omegaconf==2.4.0",
+    # Also locked through chromadb in the local extra; pinned here so OCR alone installs it.
+    "onnxruntime==1.29.0",
+    "opencv-python-headless==4.14.0.94",
+    "pyclipper==1.4.0",
+    "rapid-layout==1.2.1",
+    "rapid-table==3.0.2",
+    "rapidocr==3.10.0",
+    "shapely==2.2.0",
+]
+# Hosted embedding without torch (#1, #23): the tokenizer that decides the chunks. The engine image
+# installs this; both packages are already locked through the local extra.
+hosted = [
+    "huggingface-hub==1.30.0",
+    "transformers==5.17.0",
+]
+# PostgreSQL storage uses the driver and its bundled libpq. Only a library bound
+# to PostgreSQL loads it; the engine image installs this extra, CI's Postgres job too.
+postgres = [
+    "psycopg==3.3.6",
+    "psycopg-binary==3.3.6",
+]
+# Optional second judge via Anthropic's official SDK. Only the
+# judge gateway imports it, at call time; neither CI nor the engine image installs it.
+judge = [
+    "anthropic==1.15.0",
+    # Its JSON parser; pinned to a release at least two weeks old (0.18.0 was too new).
+    "jiter==0.17.0",
+]
+
+[dependency-groups]
+# Not a default group: only the dependency-audit job installs it (#55).
+audit = [
+    "pip-audit==2.10.1",
+]
+dev = [
+    "grpcio-tools==1.83.1",
+    "httpx==0.28.1",
+    # Type-checker releases add checks; the pin keeps CI results stable (#52).
+    "pyright[nodejs]==1.1.414",
+    "pytest>=9,<10",
+    "pytest-cov>=7.1,<8",
+    "ruff>=0.15,<1",
+]
+
+[tool.uv]
+# Run the source package directly from src/.
+package = false
+# Windows is the development machine; Linux x86_64 runs CI and the engine container (#51).
+environments = [
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+required-environments = [
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+# rapid-layout and rapid-table declare the full opencv-python; both it and the headless build
+# install the same cv2 package and would overwrite each other. The headless build (already
+# required by the ocr extra) provides cv2, so opencv-python is never installed (#89).
+override-dependencies = ["opencv-python; sys_platform == 'never'"]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+# PyPI has only CPU builds of torch for Windows; the development machine's GPU needs PyTorch's
+# CUDA 13.0 build (#75). Linux keeps PyPI's torch, which is a CUDA build already.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32'" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-config", "--strict-markers", "-m", "not integration and not e2e"]
+markers = [
+    "integration: requires local Chroma and/or embedding models; run only on a prepared local machine",
+    "e2e: requires local Qwen; manual local execution only",
+]
+
+[tool.coverage.run]
+# A CI artifact to read, not a gate (#52): no threshold, branch coverage of the engine source.
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+skip_empty = true
+
+[tool.pyright]
+# Gradual type checking (#52): basic mode over all of src, so new modules are checked from
+# the start. Linux is the deployment target and CI checks it there; the platform is fixed so
+# a Windows run reports the same. Modules that still had errors when this started are
+# excluded; a module leaves the list once it passes, and nothing new is ever added.
+include = ["src"]
+exclude = [
+    "src/kb_agent/agents/loop.py",
+    "src/kb_agent/agents/network_planner.py",
+    "src/kb_agent/agents/network_tools.py",
+    "src/kb_agent/agents/planner.py",
+    "src/kb_agent/api/app.py",
+    "src/kb_agent/config.py",
+    "src/kb_agent/evaluation/agent.py",
+    "src/kb_agent/evaluation/business.py",
+    "src/kb_agent/evaluation/business_review.py",
+    "src/kb_agent/evaluation/common.py",
+    "src/kb_agent/evaluation/dual_review.py",
+    "src/kb_agent/evaluation/grounding.py",
+    "src/kb_agent/evaluation/judge_controls.py",
+    "src/kb_agent/evaluation/material_preparation.py",
+    "src/kb_agent/evaluation/quality.py",
+    "src/kb_agent/evaluation/quality_execution.py",
+    "src/kb_agent/evaluation/quality_metrics.py",
+    "src/kb_agent/evaluation/quality_review.py",
+    "src/kb_agent/evaluation/recording.py",
+    "src/kb_agent/evaluation/retrieval.py",
+    "src/kb_agent/evaluation/review_presentation.py",
+    "src/kb_agent/grounding/mixed_evidence.py",
+    "src/kb_agent/ingestion/import_source.py",
+    "src/kb_agent/ingestion/load_documents.py",
+    "src/kb_agent/ingestion/pdf_table_context.py",
+    "src/kb_agent/ingestion/pdf_table_geometry.py",
+    "src/kb_agent/ingestion/xlsx_documents.py",
+    "src/kb_agent/ingestion/zip_source.py",
+    "src/kb_agent/management/library.py",
+    "src/kb_agent/management/maintenance_service.py",
+    "src/kb_agent/network/deepseek.py",
+    "src/kb_agent/network/http.py",
+    "src/kb_agent/network/policy.py",
+    "src/kb_agent/network/process.py",
+    "src/kb_agent/network/session.py",
+    "src/kb_agent/network/settings.py",
+    "src/kb_agent/network/snapshots.py",
+    "src/kb_agent/qa/conversation_context.py",
+    "src/kb_agent/qa/mixed_access.py",
+    "src/kb_agent/qa/mixed_run.py",
+    "src/kb_agent/qa/pipeline.py",
+    "src/kb_agent/qa/process.py",
+    "src/kb_agent/qa/summary_generation.py",
+    "src/kb_agent/qa/support_generation.py",
+    "src/kb_agent/qa/tasks.py",
+    "src/kb_agent/retrieval/embedding.py",
+    "src/kb_agent/retrieval/library.py",
+    "src/kb_agent/retrieval/local_demo.py",
+    "src/kb_agent/retrieval/models.py",
+    "src/kb_agent/retrieval/persistent.py",
+    "src/kb_agent/retrieval/retrieval_queries.py",
+    "src/kb_agent/retrieval/runtime.py",
+    "src/kb_agent/retrieval/service.py",
+    "src/kb_agent/storage/corpus.py",
+    "src/kb_agent/storage/import_jobs.py",
+    # Generated from the gRPC contract copy by the pinned grpcio-tools (#22); never edited.
+    "src/knowtrace/engine/v1/engine_pb2.py",
+    "src/knowtrace/engine/v1/engine_pb2.pyi",
+    "src/knowtrace/engine/v1/engine_pb2_grpc.py",
+]
+extraPaths = ["src"]
+pythonVersion = "3.12"
+pythonPlatform = "Linux"
+typeCheckingMode = "basic"
+venvPath = "."
+venv = ".venv"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [
+    "data",
+    "output",
+    ".cache",
+    "storage/**",
+    "chroma",
+    "tmp",
+    "scratch",
+    # Generated from the gRPC contract copy (#22); checked by scripts/check_proto_codegen.py.
+    "src/knowtrace/engine/v1/engine_pb2.py",
+    "src/knowtrace/engine/v1/engine_pb2.pyi",
+    "src/knowtrace/engine/v1/engine_pb2_grpc.py",
+]
+force-exclude = true
+
+[tool.ruff.lint]
+# B (bugbear) and UP (pyupgrade) joined in #52 once every existing hit was fixed.
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests put src/ on sys.path before importing the package.
+"tests/*.py" = ["E402"]
+
+[tool.ruff.format]
+line-ending = "lf"

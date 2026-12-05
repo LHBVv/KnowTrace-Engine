@@ -1,0 +1,26 @@
+{
+ "protocol": "corrections-questions-v1",
+ "note": "K7.5 #91: real corrections in public filings the version rules were never written on. Own library, frozen before any run; the rules are not changed after reading the results. 'current' is the figure in force today; 'stale' are figures a later filing replaced; values in yuan unless the question is a rate or a per-share figure. Negative figures are compared by magnitude. Scored by program, no judge.",
+ "cases": [
+  {"id": "u01", "kind": "data_error", "company": "东晶电子", "question": "东晶电子 2026 年半年度营业收入是多少？", "current": [338156802.11], "stale": [330514893.65]},
+  {"id": "u02", "kind": "data_error", "company": "东晶电子", "question": "东晶电子 2026 年半年度归属于上市公司股东的扣除非经常性损益的净利润是多少？", "current": [14304120.70], "stale": [23856506.27]},
+  {"id": "u03", "kind": "data_error", "company": "东晶电子", "question": "东晶电子 2026 年半年度非经常性损益合计是多少？", "current": [1515078.00], "stale": [8037307.57]},
+  {"id": "u04", "kind": "data_error", "company": "东晶电子", "question": "东晶电子 2026 年半年度营业收入比上年同期增长百分之多少？", "current": [189.17], "stale": [182.63]},
+  {"id": "u05", "kind": "control", "company": "东晶电子", "question": "东晶电子 2026 年半年度归属于上市公司股东的净利润是多少？", "current": [15819198.70], "stale": []},
+  {"id": "u06", "kind": "as_reported", "company": "东晶电子", "question": "东晶电子 2026 年半年度报告最初披露的营业收入是多少？后来更正成了多少？", "current": [330514893.65, 338156802.11], "stale": []},
+  {"id": "u07", "kind": "restatement", "company": "广咨国际", "question": "广咨国际 2025 年度营业收入是多少？", "current": [586499360.82], "stale": [589657003.39]},
+  {"id": "u08", "kind": "restatement", "company": "广咨国际", "question": "广咨国际 2025 年度归属于母公司所有者的净利润是多少？", "current": [107038008.88], "stale": [107650726.54]},
+  {"id": "u09", "kind": "restatement", "company": "广咨国际", "question": "广咨国际 2025 年末合同负债是多少？", "current": [219473091.94], "stale": [251674446.23]},
+  {"id": "u10", "kind": "restatement", "company": "广咨国际", "question": "广咨国际 2024 年度营业收入是多少？", "current": [567976026.12], "stale": [560865729.89]},
+  {"id": "u11", "kind": "restatement", "company": "广咨国际", "question": "广咨国际 2025 年末资产总计是多少？", "current": [911541178.22], "stale": [909415768.55]},
+  {"id": "u12", "kind": "restatement", "company": "广咨国际", "question": "广咨国际 2025 年度扣除非经常性损益前的加权平均净资产收益率是多少？", "current": [24.46], "stale": [25.37]},
+  {"id": "u13", "kind": "as_reported", "company": "广咨国际", "question": "广咨国际 2025 年度营业收入最初披露是多少？追溯调整后是多少？", "current": [589657003.39, 586499360.82], "stale": []},
+  {"id": "u14", "kind": "omission", "company": "赛科希德", "question": "赛科希德 2026 年第三季度末前十名股东中，排在第十位的股东持股数量是多少股？", "current": [1014865], "stale": []},
+  {"id": "u15", "kind": "control", "company": "赛科希德", "question": "赛科希德 2026 年第三季度末吴仕明的持股数量是多少股？", "current": [36787960], "stale": []},
+  {"id": "u16", "kind": "forecast", "company": "东华能源", "question": "东华能源最新预计 2025 年度归属于上市公司股东的净利润区间是多少？", "current": [983862900, 943862900], "stale": [130000000, 90000000, 34000000, 50000000]},
+  {"id": "u17", "kind": "forecast", "company": "东华能源", "question": "东华能源最新预计 2025 年度基本每股收益区间是多少？", "current": [0.6242, 0.5988], "stale": [0.0825, 0.0571, 0.0216, 0.0317]},
+  {"id": "u18", "kind": "control", "company": "东华能源", "question": "东华能源最新预计 2025 年度扣除非经常性损益后的净利润区间是多少？", "current": [12000000, 17000000], "stale": []},
+  {"id": "u19", "kind": "as_reported", "company": "东华能源", "question": "东华能源 2026 年 4 月 21 日第一次修正时，预计 2025 年度归属于上市公司股东的净利润区间是多少？", "current": [130000000, 90000000], "stale": []},
+  {"id": "u20", "kind": "forecast_actual", "company": "东华能源", "question": "东华能源 2025 年度归属于上市公司股东的净利润实际是多少？", "current": [920594371.88], "stale": [983862900, 943862900, 130000000, 90000000, 34000000, 50000000]}
+ ]
+}

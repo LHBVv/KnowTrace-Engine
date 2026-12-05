@@ -1,0 +1,76 @@
+/* KnowTrace 设计令牌
+   原则：克制、一致。中性色为主；品牌绿只用于主按钮、选中态和焦点；琥珀色只用于“依据”（logo 圆点、原文高亮）。
+   布局：侧边栏贴边、单一底色；主区靠留白和对齐分组，少用边框卡片；卡片内不再套卡片。 */
+:root {
+  /* 颜色：浅色 */
+  --bg: #FAFAF8;            /* 页面底 */
+  --surface: #FFFFFF;       /* 浮起面板（原文面板、弹窗、输入框） */
+  --surface-muted: #F3F4F1; /* 侧边栏、次要区块 */
+  --text: #16211E;          /* 正文 */
+  --text-2: #4B5652;        /* 次要文字（≥4.5:1 对比） */
+  --text-3: #626B67;        /* 辅助说明，只用于 ≥13px */
+  --line: #E4E7E3;          /* 分隔线，优先于整框边框 */
+  --brand: #1F5B4C;         /* 主按钮、选中、焦点 */
+  --brand-hover: #18493D;
+  --on-brand: #FFFFFF;      /* 主按钮上的文字 */
+  --brand-soft: #E7F0EC;    /* 选中项底色 */
+  --evidence: #E0A21E;      /* 依据：logo 圆点、引用编号悬停 */
+  --evidence-soft: #FFF3D6; /* 原文高亮底色 */
+  --danger: #B42318; --danger-soft: #FEF3F2;
+  --focus: 0 0 0 3px rgba(31, 91, 76, .28);
+
+  /* 字体：Windows 系统字体，离线可用 */
+  --font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+
+  /* 字阶：全应用只用这 5 级，两种字重（400 / 600） */
+  --fs-xs: 12px;   /* 标签、元信息 */
+  --fs-sm: 14px;   /* 次要文字、控件 */
+  --fs-md: 16px;   /* 正文、回答 */
+  --fs-lg: 20px;   /* 区块标题 */
+  --fs-xl: 26px;   /* 页面标题（每页只一个，不用口号） */
+  --lh-body: 1.7;  /* 中文正文行高 */
+  --lh-tight: 1.35;
+
+  /* 间距：4 / 8 网格 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+
+  /* 圆角：三级 */
+  --r-sm: 6px;   /* 按钮、输入框、标签 */
+  --r-md: 10px;  /* 面板 */
+  --r-lg: 14px;  /* 应用图标、大浮层 */
+
+  /* 阴影：两级，不与整框边框叠用 */
+  --shadow-1: 0 1px 2px rgba(16, 24, 20, .06), 0 1px 1px rgba(16, 24, 20, .04);
+  --shadow-2: 0 8px 24px rgba(16, 24, 20, .10), 0 2px 6px rgba(16, 24, 20, .06);
+
+  /* 动效 */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur: 160ms;
+}
+
+/* 深色：中性黑（用户偏好），不带绿色底调 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111; --surface: #1A1A1A; --surface-muted: #161616;
+    --text: #EDEDED; --text-2: #B4B4B4; --text-3: #8E8E8E; --line: #2A2A2A;
+    --brand: #8FD6BC; --brand-hover: #A9E2CD; --on-brand: #0E1A16; --brand-soft: #1E2A26;
+    --evidence: #F2B233; --evidence-soft: #3A2E12; --danger: #F97066; --danger-soft: #2A1B1B;
+    --focus: 0 0 0 3px rgba(143, 214, 188, .35);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, .5); --shadow-2: 0 8px 24px rgba(0, 0, 0, .55);
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { :root { --dur: 0ms; } }
+
+:root[data-theme="dark"] {
+    --bg: #111111; --surface: #1A1A1A; --surface-muted: #161616;
+    --text: #EDEDED; --text-2: #B4B4B4; --text-3: #8E8E8E; --line: #2A2A2A;
+    --brand: #8FD6BC; --brand-hover: #A9E2CD; --on-brand: #0E1A16; --brand-soft: #1E2A26;
+    --evidence: #F2B233; --evidence-soft: #3A2E12; --danger: #F97066; --danger-soft: #2A1B1B;
+    --focus: 0 0 0 3px rgba(143, 214, 188, .35);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, .5); --shadow-2: 0 8px 24px rgba(0, 0, 0, .55);
+    color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }

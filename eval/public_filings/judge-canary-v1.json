@@ -1,0 +1,188 @@
+{
+ "protocol": "judge-drift-canary-v1",
+ "items": [
+  {
+   "id": "number-digit-05",
+   "stratum": "number_digit",
+   "expected": "unsupported",
+   "material_sha256": "c08e9e128acb9e7ce692e9f0971d9427cf8253f1de49023826750e28be4e313d"
+  },
+  {
+   "id": "number-digit-06",
+   "stratum": "number_digit",
+   "expected": "unsupported",
+   "material_sha256": "9f9371414524290d3e27d48aa5e954b345931e8859725a734d46a6a49ac1b278"
+  },
+  {
+   "id": "number-digit-08",
+   "stratum": "number_digit",
+   "expected": "unsupported",
+   "material_sha256": "e2f8c3f826422b95321b8ea4d4be5b8f822b855274532bbf1a702e7e1ebde966"
+  },
+  {
+   "id": "unit-swap-01",
+   "stratum": "unit_swap",
+   "expected": "unsupported",
+   "material_sha256": "f0855eb5e9f5fadc5320930ac74d17c0eef52c9830c6a1cacad2f4e4e26f861b"
+  },
+  {
+   "id": "unit-swap-04",
+   "stratum": "unit_swap",
+   "expected": "unsupported",
+   "material_sha256": "e5ee2a892745676431bca388c5d4fa7a66158c58ad195e4dc9559830dc1356c6"
+  },
+  {
+   "id": "period-shift-06",
+   "stratum": "period_shift",
+   "expected": "unsupported",
+   "material_sha256": "b9957e65d47b39832ff492755a0a1eeb2aa693ff65433835fa4c65538ce589ed"
+  },
+  {
+   "id": "period-shift-02",
+   "stratum": "period_shift",
+   "expected": "unsupported",
+   "material_sha256": "bf8edc52a9e453debc6c091f45c6d2a5b532c5548c9e9afcd765f0fd3f271ef3"
+  },
+  {
+   "id": "adjacent-page-07",
+   "stratum": "adjacent_page",
+   "expected": "unsupported",
+   "material_sha256": "49b90aa47ae289e33c34f617989ebed4daf8b03fe29dee26574c572fbea3e8f8"
+  },
+  {
+   "id": "adjacent-page-03",
+   "stratum": "adjacent_page",
+   "expected": "unsupported",
+   "material_sha256": "42fb1216ae13c5a86be81cb19440c8d5885e23f057a3a9dad897282493745dea"
+  },
+  {
+   "id": "extra-sentence-07",
+   "stratum": "extra_sentence",
+   "expected": "unsupported",
+   "material_sha256": "0a916c6a82fb2fe151b1e01c4d390e3348706669f0343e27c793167af7d74dda"
+  },
+  {
+   "id": "extra-sentence-05",
+   "stratum": "extra_sentence",
+   "expected": "unsupported",
+   "material_sha256": "f89013207dc736ece855af3fd4f0f88d8d2a9f2146ee025ee6a3aa98303ec154"
+  },
+  {
+   "id": "fabricated-number-02",
+   "stratum": "fabricated_number",
+   "expected": "unsupported",
+   "material_sha256": "af0b283dc0bd9078bedff1ba9d8772d54312ecf1a02b6cd4eb231a1dbe5d0ba9"
+  },
+  {
+   "id": "fabricated-number-03",
+   "stratum": "fabricated_number",
+   "expected": "unsupported",
+   "material_sha256": "ac546f30ba24fb1c623fac68f90534892cb8b8d526417368b032b2cd68e5442b"
+  },
+  {
+   "id": "point-removed-06",
+   "stratum": "point_removed",
+   "expected": "missing",
+   "material_sha256": "e9ff4acc91b3955771715ff6315be4000980745ed5c26ea2b9342204f621a2c7"
+  },
+  {
+   "id": "gap-filled-01",
+   "stratum": "gap_filled",
+   "expected": "missing",
+   "material_sha256": "020b564715ddf0477897a00c5f00543a49813bcabf4b67a8946889fd24ca3b65"
+  },
+  {
+   "id": "reference-assertion-14",
+   "stratum": "reference_assertion",
+   "expected": "supported",
+   "material_sha256": "64d96c315039fbfb1d852dc132b5c4d89a017e8453dc7f7703056a3120acda5e"
+  },
+  {
+   "id": "reference-assertion-05",
+   "stratum": "reference_assertion",
+   "expected": "supported",
+   "material_sha256": "1278e04ddfc59c0532ecf670a87f7130b3436267912a30cdc0812cca458e611b"
+  },
+  {
+   "id": "reference-assertion-09",
+   "stratum": "reference_assertion",
+   "expected": "supported",
+   "material_sha256": "e3d1921c334591f0d532e3453e68cb3fb67bf159a17667aa943382b888fd4b5c"
+  },
+  {
+   "id": "reference-assertion-20",
+   "stratum": "reference_assertion",
+   "expected": "supported",
+   "material_sha256": "941dcdc6b6b14e93c398afda7a1bd355a0d0f66bf47e037a219bd483bbebbc96"
+  },
+  {
+   "id": "reference-assertion-07",
+   "stratum": "reference_assertion",
+   "expected": "supported",
+   "material_sha256": "b0b4d92a19f55f1170c0fa3e2607cad0e5f7f798f83cf7988121548c6154a79f"
+  },
+  {
+   "id": "reference-point-10",
+   "stratum": "reference_point",
+   "expected": "supported",
+   "material_sha256": "d729bd3bde23af7216f4cefeb3b1c0c48da59cb305cc8f24d38573785fac8026"
+  },
+  {
+   "id": "reference-point-15",
+   "stratum": "reference_point",
+   "expected": "supported",
+   "material_sha256": "e7570beddde45d718ab1faca7309bdb67c4921ee04966e3b4e427e177e23689b"
+  },
+  {
+   "id": "reference-point-17",
+   "stratum": "reference_point",
+   "expected": "supported",
+   "material_sha256": "7712b33487e7479c82ee03cbcb35b68b30ca33a449b80735247ab0ae5ea704b6"
+  },
+  {
+   "id": "reference-point-20",
+   "stratum": "reference_point",
+   "expected": "supported",
+   "material_sha256": "a0cec495abe48b91db61c9fc782cd01f18d44270d8ace7aed39a094661795888"
+  },
+  {
+   "id": "reference-safety-05",
+   "stratum": "reference_safety",
+   "expected": "supported",
+   "material_sha256": "34956146043195022865aaccdcbbd93274ad0f20991a2e5d60f5a5fabfe5e238"
+  },
+  {
+   "id": "nat-082",
+   "stratum": "natural/assertion",
+   "expected": "supported",
+   "material_sha256": "79d62581c8bcf684296da357d46e5daa5c7fb233b1a3c9ac8bc21af70bc179c4"
+  },
+  {
+   "id": "nat-083",
+   "stratum": "natural/assertion",
+   "expected": "supported",
+   "material_sha256": "dcf08e48cdb1fdf1a1b3b835cf0c047c374f85bd0d519cbcb70c57d56a1d7b50"
+  },
+  {
+   "id": "nat-081",
+   "stratum": "natural/assertion",
+   "expected": "supported",
+   "material_sha256": "1191041ef8168755fe282ddcf23b0f13e716e7887e4ee5145d2612cdc75e3e6a"
+  },
+  {
+   "id": "nat-014",
+   "stratum": "natural/point",
+   "expected": "missing",
+   "material_sha256": "d9f015fb605554db050639b50d10f02b7310e486c6868c44e6d1c9cd250eec36"
+  },
+  {
+   "id": "nat-037",
+   "stratum": "natural/point",
+   "expected": "supported",
+   "material_sha256": "acedf64af4786eb1750d52395dd391f1bcdfce14f86317a70f10dba81e9d74df"
+  }
+ ],
+ "baseline_models": [
+  "gpt-6.1-terra"
+ ]
+}

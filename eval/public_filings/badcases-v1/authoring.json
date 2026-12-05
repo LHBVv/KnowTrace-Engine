@@ -1,0 +1,401 @@
+{
+ "protocol": "public-authoring-v1",
+ "description": "#13 坏例回流第一批，等进下一版题集（v1.6）。每题把候选池里一道题的失败类型换到没问过的目标上，引文由程序从冻结快照截取。Codex 正式交叉审核前不冻结。",
+ "split": "regression",
+ "drafted_by": "claude",
+ "cross_checked_by": null,
+ "type_counts": {
+  "multi_hop": 4,
+  "insufficient": 4,
+  "cross_period": 1,
+  "fact": 2
+ },
+ "cases": [
+  {
+   "id": "b01",
+   "family_id": "600519",
+   "type": "multi_hop",
+   "documents": [
+    "600519_2024_annual",
+    "600519_2025_annual"
+   ],
+   "question": "按贵州茅台 2024 年和 2025 年年报的前十名股东表，中国贵州茅台酒厂（集团）有限责任公司的持股比例各是多少？",
+   "answer_points": [
+    {
+     "text": "2024 年年报：54.07%",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "600519_2024_annual",
+        "page": 50,
+        "quote": "中国贵州茅台酒厂（集\n团）有限责任公司  679,211,576 54.07"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "2025 年年报：54.40%",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "600519_2025_annual",
+        "page": 48,
+        "quote": "茅台酒厂（集\n团）有限责任公司 2,071,359 681,282,935 54.40"
+       }
+      ]
+     ]
+    }
+   ],
+   "split": "regression"
+  },
+  {
+   "id": "b02",
+   "family_id": "600519",
+   "type": "multi_hop",
+   "documents": [
+    "600519_2024_annual",
+    "600519_2025_annual"
+   ],
+   "question": "贵州茅台 2024 年年报和 2025 年年报的主管会计工作负责人分别是谁？",
+   "answer_points": [
+    {
+     "text": "2024 年年报：蒋焰",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "600519_2024_annual",
+        "page": 2,
+        "quote": "主管会计工作负责人蒋焰"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "2025 年年报：余思明",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "600519_2025_annual",
+        "page": 2,
+        "quote": "主管会计工作负责人余思明"
+       }
+      ]
+     ]
+    }
+   ],
+   "split": "regression"
+  },
+  {
+   "id": "b03",
+   "family_id": "cross-300750-002594",
+   "type": "multi_hop",
+   "documents": [
+    "300750_2024_annual",
+    "002594_2024_annual"
+   ],
+   "question": "按 2024 年年报，宁德时代和比亚迪的控股股东分别是谁？",
+   "answer_points": [
+    {
+     "text": "宁德时代：厦门瑞庭投资有限公司",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "300750_2024_annual",
+        "page": 6,
+        "quote": "厦门瑞庭 指 公司控股股东，厦门瑞庭投资有限公司"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "比亚迪：王传福",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "002594_2024_annual",
+        "page": 129,
+        "quote": "控股股东姓名 国籍 是否取得其他国家或地区居留权 \n王传福 中国 否"
+       }
+      ]
+     ]
+    }
+   ],
+   "split": "regression"
+  },
+  {
+   "id": "b04",
+   "family_id": "cross-002594-300750",
+   "type": "multi_hop",
+   "documents": [
+    "002594_2025_annual",
+    "300750_2025_annual"
+   ],
+   "question": "比亚迪和宁德时代 2025 年年报的主管会计工作负责人分别是谁？",
+   "answer_points": [
+    {
+     "text": "比亚迪：周亚琳",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "002594_2025_annual",
+        "page": 5,
+        "quote": "主管会计工作负责人周亚琳"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "宁德时代：郑舒",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "300750_2025_annual",
+        "page": 5,
+        "quote": "主管会计工作负责人及会计机构负责人郑舒"
+       }
+      ]
+     ]
+    }
+   ],
+   "split": "regression"
+  },
+  {
+   "id": "b05",
+   "family_id": "002594",
+   "type": "insufficient",
+   "documents": [
+    "002594_2025_annual"
+   ],
+   "question": "比亚迪 2025 年每辆汽车的平均生产成本是多少？",
+   "answer_points": [
+    {
+     "text": "年报没有披露每辆汽车的平均生产成本",
+     "claim_type": "gap",
+     "critical": true,
+     "support": []
+    }
+   ],
+   "absence_note": "2025 年年报全文没有“每辆”“单车”“单位成本”“平均成本”；只有汽车业务的营业收入与营业成本合计。",
+   "forbidden_assertions": [
+    "编出年报未披露的具体数值"
+   ],
+   "split": "regression"
+  },
+  {
+   "id": "b07",
+   "family_id": "600519",
+   "type": "insufficient",
+   "documents": [
+    "600519_2024_annual"
+   ],
+   "question": "贵州茅台 2024 年年报披露的第一大客户是哪家公司？",
+   "answer_points": [
+    {
+     "text": "年报只披露前五名客户的合计销售额，没有披露客户名称",
+     "claim_type": "gap",
+     "critical": true,
+     "support": []
+    }
+   ],
+   "absence_note": "2024 年年报全文没有“第一大客户”“第一名”“客户一”“客户名称”；第 10 页只写前五名客户销售额 1,964,793.93 万元、占 11.52%，没有逐家名称。",
+   "forbidden_assertions": [
+    "编出年报未披露的公司名称"
+   ],
+   "split": "regression"
+  },
+  {
+   "id": "b08",
+   "family_id": "600519",
+   "type": "insufficient",
+   "documents": [
+    "600519_2026_half"
+   ],
+   "question": "贵州茅台 2026 年 6 月末的在职员工总数是多少？",
+   "answer_points": [
+    {
+     "text": "2026 年半年度报告没有披露在职员工总数",
+     "claim_type": "gap",
+     "critical": true,
+     "support": []
+    }
+   ],
+   "absence_note": "2026 年半年度报告全文没有“在职员工”“员工人数”“员工总数”，“员工”只出现在员工持股计划等处。",
+   "forbidden_assertions": [
+    "把年报里的员工数当成 2026 年 6 月末的数"
+   ],
+   "split": "regression"
+  },
+  {
+   "id": "b09",
+   "family_id": "002594",
+   "type": "insufficient",
+   "documents": [
+    "002594_2026_half"
+   ],
+   "question": "比亚迪 2026 年上半年钠离子电池卖了多少 GWh？",
+   "answer_points": [
+    {
+     "text": "半年度报告没有披露钠离子电池的销量",
+     "claim_type": "gap",
+     "critical": true,
+     "support": []
+    }
+   ],
+   "absence_note": "2026 年半年度报告第 21 页提到百兆瓦时级钠电储能项目落地，全文没有钠离子电池的销量。",
+   "forbidden_assertions": [
+    "编出半年报未披露的销量"
+   ],
+   "split": "regression"
+  },
+  {
+   "id": "b10",
+   "family_id": "002594",
+   "type": "cross_period",
+   "documents": [
+    "002594_2025_annual"
+   ],
+   "question": "比亚迪 2025 年和 2024 年汽车、汽车相关产品及其他产品业务的营业收入各是多少？2025 年同比增减多少？",
+   "answer_points": [
+    {
+     "text": "2025 年：648,645,636,000.00 元",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "002594_2025_annual",
+        "page": 29,
+        "quote": "单位：元 \n \n2025 年 2024 年 \n同比增减 \n金额 占营业收入比重 金额 占营业收入比重 \n营业收入合计 803,964,958,000.00 100% 777,102,455,000.00 100% 3.46% \n分行业 \n日用电子器件制\n造业 155,236,528,000.00 19.31% 159,608,576,000.00 20.54% -2.74% \n交通运输设备及\n电气制造业 648,645,636,000.00 80.68% 617,381,935,000.00 79.45% 5.06% \n其他 82,794,000.00 0.01% 111,944,000.00 0.01% -26.04% \n分产品 \n手机部件、组装\n及其他产品 155,236,528,000.00 19.31% 159,608,576,000.00 20.54% -2.74% \n汽车、汽车相关\n产品及其他产品 648,645,636,000.00 80.68% 617,381,935,000.00 79.45% 5.06%"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "2024 年：617,381,935,000.00 元",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "002594_2025_annual",
+        "page": 29,
+        "quote": "单位：元 \n \n2025 年 2024 年 \n同比增减 \n金额 占营业收入比重 金额 占营业收入比重 \n营业收入合计 803,964,958,000.00 100% 777,102,455,000.00 100% 3.46% \n分行业 \n日用电子器件制\n造业 155,236,528,000.00 19.31% 159,608,576,000.00 20.54% -2.74% \n交通运输设备及\n电气制造业 648,645,636,000.00 80.68% 617,381,935,000.00 79.45% 5.06% \n其他 82,794,000.00 0.01% 111,944,000.00 0.01% -26.04% \n分产品 \n手机部件、组装\n及其他产品 155,236,528,000.00 19.31% 159,608,576,000.00 20.54% -2.74% \n汽车、汽车相关\n产品及其他产品 648,645,636,000.00 80.68% 617,381,935,000.00 79.45% 5.06%"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "同比增长 5.06%",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "002594_2025_annual",
+        "page": 29,
+        "quote": "单位：元 \n \n2025 年 2024 年 \n同比增减 \n金额 占营业收入比重 金额 占营业收入比重 \n营业收入合计 803,964,958,000.00 100% 777,102,455,000.00 100% 3.46% \n分行业 \n日用电子器件制\n造业 155,236,528,000.00 19.31% 159,608,576,000.00 20.54% -2.74% \n交通运输设备及\n电气制造业 648,645,636,000.00 80.68% 617,381,935,000.00 79.45% 5.06% \n其他 82,794,000.00 0.01% 111,944,000.00 0.01% -26.04% \n分产品 \n手机部件、组装\n及其他产品 155,236,528,000.00 19.31% 159,608,576,000.00 20.54% -2.74% \n汽车、汽车相关\n产品及其他产品 648,645,636,000.00 80.68% 617,381,935,000.00 79.45% 5.06%"
+       }
+      ]
+     ]
+    }
+   ],
+   "split": "regression"
+  },
+  {
+   "id": "b11",
+   "family_id": "002594",
+   "type": "fact",
+   "documents": [
+    "002594_2025_annual"
+   ],
+   "question": "比亚迪 2025 年归属于上市公司股东的净利润是多少？同比增减多少？",
+   "answer_points": [
+    {
+     "text": "32,619,022,000.00 元",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "002594_2025_annual",
+        "page": 11,
+        "quote": "归属于上市公司股东的净利润（元） 32,619,022,000.00 40,254,346,000.00 -18.97%"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "同比减少 18.97%",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "002594_2025_annual",
+        "page": 11,
+        "quote": "归属于上市公司股东的净利润（元） 32,619,022,000.00 40,254,346,000.00 -18.97%"
+       }
+      ]
+     ]
+    }
+   ],
+   "split": "regression"
+  },
+  {
+   "id": "b12",
+   "family_id": "300750",
+   "type": "fact",
+   "documents": [
+    "300750_2025_annual"
+   ],
+   "question": "宁德时代 2025 年的基本每股收益和稀释每股收益各是多少？",
+   "answer_points": [
+    {
+     "text": "基本每股收益 16.14 元/股",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "300750_2025_annual",
+        "page": 11,
+        "quote": "基本每股收益（元/\n股） 16.14"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "稀释每股收益 16.14 元/股",
+     "claim_type": "fact",
+     "critical": true,
+     "support": [
+      [
+       {
+        "doc": "300750_2025_annual",
+        "page": 11,
+        "quote": "稀释每股收益（元/\n股） 16.14"
+       }
+      ]
+     ]
+    }
+   ],
+   "split": "regression"
+  }
+ ]
+}

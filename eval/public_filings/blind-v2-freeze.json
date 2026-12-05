@@ -1,0 +1,24 @@
+{
+ "protocol": "blind-v2-freeze",
+ "frozen_on": "2026-11-06",
+ "sealed_file_sha256": "3e52bcaa03053b748b6b9afebb8e3e96f9b82a4c9bc4fbfed21e2c63a6de2232",
+ "questions": 74,
+ "types": {
+  "fact": 32,
+  "table": 24,
+  "cross_period": 8,
+  "insufficient": 6,
+  "multi_hop": 4
+ },
+ "companies": [
+  "000725",
+  "600585",
+  "600900",
+  "600941"
+ ],
+ "filings": 8,
+ "cross_checked_by": "codex 2026-11-08: 58 agreed; 16 revised per user ruling (basis 6, direction 7, precision 2, sources 4, comparison 2; overlapping)",
+ "rules": "每个里程碑只开封一次；不参与调参；解析问题在非盲测同类文件上修。题目只在本机。",
+ "revised_on": "2026-11-08",
+ "superseded_sha256": "bf317152cbe0e448cbc60924f77711e0cd32bdc39c12015a4d7a807392f7466a"
+}

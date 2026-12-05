@@ -1,0 +1,44 @@
+{
+  "protocol": "public-baseline-freeze-v1",
+  "frozen_on": "2026-11-03",
+  "candidates_file_sha256": "cc151226a23c006af2c8d1e06fe1dff9344440e979c3c8467f9353684f87de32",
+  "snapshot_sha256": "0371da68a9c4f0c63b2a3710a99d4c56ca1f751d5892a8fca3e75b85f264eee3",
+  "snapshot_file_sha256": "323d56697414a16a54ffab8857c1b086dfe242fb6f9708b5d05f32f51a7168c3",
+  "manifest_file_sha256": "958463ec349d0e27ca31ecef930181da79ccd6467403b6566a47fbbb95a3f0b6",
+  "filings": 122,
+  "counts": {
+    "regression": 213,
+    "single": 203,
+    "turns": 247,
+    "holdout": 34,
+    "multi": 15,
+    "cases": 218,
+    "documents": 134,
+    "evidence_units": 508,
+    "reference_review": "pending",
+    "execution": "candidates_registered"
+  },
+  "sidecars": {
+    "cases-main-regression.json": "b3403d18b94d8ef721604e59c55d60030dab5174d6307ea54a082f8c6d25466e",
+    "cases-variants.json": "68f609022d6d8320b038726b87ac2d6f987c539e88e210e575468605519910d6",
+    "variants.json": "addfd34f7c63872359ae1e26446614b843cdf78075582400c2167614d7703561"
+  },
+  "sealed": {
+    "freeze_file_sha256": "66e3cfa1d9db3951fc37596be72e0c813ef3e9f35f73fee9f1bf3913f9529ec7",
+    "frozen_on": "2026-10-31",
+    "candidates_file_sha256": "2a6d6c4e74b97539936fc8dcb6ed9381ae42fa203bef6e4e726a18dbf8667e66",
+    "snapshot_file_sha256": "fb06e2bee91c42d09cff7d41a2f04d9a56124783faa3e2fd1befd3c51bdd895c",
+    "manifest_file_sha256": "b65b58f5ecebdde8360fd2bd24e89e91857e9b3569e728a6e7075cb218230590",
+    "filings": 4,
+    "counts": {
+      "holdout": 20,
+      "single": 20,
+      "turns": 20,
+      "cases": 20,
+      "documents": 4,
+      "evidence_units": 73,
+      "reference_review": "pending",
+      "execution": "candidates_registered"
+    }
+  }
+}

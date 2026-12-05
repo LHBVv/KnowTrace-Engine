@@ -1,0 +1,146 @@
+{
+ "protocol": "corrections-manifest-v1",
+ "source": "cninfo.com.cn public disclosure",
+ "filings": [
+  {
+   "code": "688338",
+   "company": "赛科希德",
+   "date": "2026-11-03",
+   "title": "赛科希德关于2026年第三季度报告的更正公告",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-11-03/1225652906.PDF",
+   "bytes": 102087,
+   "sha256": "9d92849ff4f83eb120df4502a583b178968edec8bba6505329bab02224c81a73"
+  },
+  {
+   "code": "688338",
+   "company": "赛科希德",
+   "date": "2026-11-03",
+   "title": "赛科希德2026年第三季度报告（更正后）",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-11-03/1225652888.PDF",
+   "bytes": 193500,
+   "sha256": "c70bfee0b041206a15789ef2b3abc3f794b45317d16ff103e7ae72bb50b7add8"
+  },
+  {
+   "code": "688338",
+   "company": "赛科希德",
+   "date": "2026-10-28",
+   "title": "赛科希德2026年第三季度报告",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225628235.PDF",
+   "bytes": 192724,
+   "sha256": "1af186ae882a02f4b9937645771ffe89dc5b9f4b960e865b56616285d6f79fd8"
+  },
+  {
+   "code": "920892",
+   "company": "广咨国际",
+   "date": "2026-10-30",
+   "title": "前期会计差错更正及追溯调整公告",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225649626.PDF",
+   "bytes": 180121,
+   "sha256": "029b814232b04ebb0c9a1877a5403bc8ee0d28b4f6a2ca176898a59c06ecd6c9"
+  },
+  {
+   "code": "920892",
+   "company": "广咨国际",
+   "date": "2026-10-30",
+   "title": "2025年年度报告（更正公告）",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225649681.PDF",
+   "bytes": 149543,
+   "sha256": "2135bd2b0d5122072ccf1ac0463be43fe85b0b65f272cdc4c77696cf2a6cbb8c"
+  },
+  {
+   "code": "920892",
+   "company": "广咨国际",
+   "date": "2026-10-30",
+   "title": "2025年年度报告（更正后）",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225649678.PDF",
+   "bytes": 2578560,
+   "sha256": "5783a46376972ee87e8b89ca3184a0a6379f8ee2652b0384e449852ebd1e84ef"
+  },
+  {
+   "code": "920892",
+   "company": "广咨国际",
+   "date": "2026-04-03",
+   "title": "2025年年度报告",
+   "kind": "B 追溯重述",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-03/1225079841.PDF",
+   "bytes": 2521043,
+   "sha256": "d5f09ce83753c5d3aad29b17ea37460f8a4d4d6d988b9825e93af8d773bd44db"
+  },
+  {
+   "code": "002199",
+   "company": "东晶电子",
+   "date": "2026-10-29",
+   "title": "2026年半年度报告（更正后）",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225633266.PDF",
+   "bytes": 748524,
+   "sha256": "9fc877449520354cd6893dae4cfbf8311e29cc3e8cee1acf4f57b0b709a41cb8"
+  },
+  {
+   "code": "002199",
+   "company": "东晶电子",
+   "date": "2026-10-29",
+   "title": "关于2026年半年度报告财务信息更正的公告",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225633264.PDF",
+   "bytes": 153275,
+   "sha256": "3fe8f5dd3e7e9828feb068a1c82c4f5eafd2a250a2113ddfc422daba718632b3"
+  },
+  {
+   "code": "002199",
+   "company": "东晶电子",
+   "date": "2026-08-25",
+   "title": "2026年半年度报告",
+   "kind": "A 数据更正",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494052.PDF",
+   "bytes": 2864236,
+   "sha256": "56489dca9deb3989ed4261372c8f9787bfea7d227cd8af2ecf8b61078be2f758"
+  },
+  {
+   "code": "002221",
+   "company": "东华能源",
+   "date": "2026-04-25",
+   "title": "东华能源股份有限公司2025年度业绩预告第二次修正公告",
+   "kind": "D 业绩预告",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225189452.PDF",
+   "bytes": 85375,
+   "sha256": "b20421e679b57f90a04b2284aa6cebb5466a564814e1f232736d65fe6e3da901"
+  },
+  {
+   "code": "002221",
+   "company": "东华能源",
+   "date": "2026-04-21",
+   "title": "东华能源股份有限公司2025年度业绩预告修正公告",
+   "kind": "D 业绩预告",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225127353.PDF",
+   "bytes": 70202,
+   "sha256": "f01343898db1d75d6a9e702a938aaad5c5365f7762feec3575c6008d7bacaaec"
+  },
+  {
+   "code": "002221",
+   "company": "东华能源",
+   "date": "2026-01-31",
+   "title": "东华能源股份有限公司2025年度业绩预告",
+   "kind": "D 业绩预告",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-01-31/1224958507.PDF",
+   "bytes": 60958,
+   "sha256": "4c0395e9569e8b1b32f321ec62a70ccd8b39e96a1d9ee66edf70501e0884192e"
+  },
+  {
+   "code": "002221",
+   "company": "东华能源",
+   "date": "2026-04-29",
+   "title": "2025年年度报告",
+   "kind": "D 业绩预告",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225235240.PDF",
+   "bytes": 1276282,
+   "sha256": "bea40ef50e36f29902281b4cd0424c532f5c0661f6cd43870b3522c8844c378c"
+  }
+ ]
+}

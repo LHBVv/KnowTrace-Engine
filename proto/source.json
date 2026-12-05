@@ -1,0 +1,14 @@
+{
+  "protocol": "grpc-contract-copy-v1",
+  "contract": "v0",
+  "issue": "KnowTrace-server#103",
+  "source_repository": "LHBVv/KnowTrace-server",
+  "source_commit": "120d94c75dda01a99f02ee2fbc5c454c0b35da80",
+  "synced_on": "2026-12-03",
+  "files": {
+    "knowtrace/engine/v1/engine.proto": {
+      "git_blob": "c88d6d1168636aa3661d8504e4b8935f5a8fe1a4",
+      "sha256": "d255be3ddc700842e7574ac8d683115581c0af3b1804a2caf0622c5f14060bd3"
+    }
+  }
+}

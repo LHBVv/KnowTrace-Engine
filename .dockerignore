@@ -1,0 +1,15 @@
+# Build context allowlist (#51): only tracked engine sources enter the image. Data, storage,
+# output, models, caches, virtual environments and local-only documents never do.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!tests
+!scripts
+!eval
+!proto
+!docker
+**/__pycache__
+**/*.pyc
+tests/web/node_modules

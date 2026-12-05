@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>网页搜索设置 · KnowTrace</title><link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/design-tokens.css">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/theme.js"></script><script src="/assets/network.js" defer></script></head>
+<body>
+  <aside class="sidebar" aria-label="工作台导航">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><img class="mark-light" src="/assets/knowtrace-mark-light.svg" alt=""><img class="mark-dark" src="/assets/knowtrace-mark-dark.svg" alt=""></span><div>KnowTrace<small>让答案有据可查</small></div></div>
+    <button class="nav-toggle secondary-button" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar-content">导航</button>
+    <div id="sidebar-content" class="sidebar-content">
+    <div class="sidebar-section">工作台</div>
+    <nav class="workspace-nav" aria-label="工作台页面">
+      <a class="nav-link" href="/"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="m7 18-3 3v-4M7 8h10M7 12h6"/></svg> 知识问答</a>
+      <a class="nav-link" href="/library"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v16H4zM10 6h5v14h-5M16 4l4-1 3 16-4 1z"/></svg> 资料管理</a>
+      <a class="nav-link" href="/maintenance"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3 1-2h4l1 2 3 2 2 1v4l-2 1-1 3v2l-3 2-2-1-3 1-3-2v-3l-2-2-2-1V6l2-1 3-2z"/><circle cx="12" cy="10" r="3"/></svg> 设置与维护</a>
+      <a class="nav-current" href="/network" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg> 网页搜索设置</a>
+    </nav>
+    <div class="sidebar-bottom">KnowTrace · 可核对的知识问答</div>
+    </div>
+  </aside>
+<div class="workspace"><header class="topbar"><span>工作台 / 网页搜索设置</span><button type="button" class="theme-toggle" data-theme-toggle aria-label="切换到深色" title="切换到深色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14z"/></svg></button></header><main class="network-page">
+<section class="intro"><span class="eyebrow">公开资料，明确范围</span><h1>网页搜索设置</h1><p>开关和密钥设置好后，在问答页填写发送给 DeepSeek 搜索的公开问题文字。主问题、本地资料、回答和对话不会随它发出。</p></section>
+<div id="network-error" class="failure" role="alert" hidden></div><p id="network-status" role="status" aria-live="polite">正在读取设置…</p>
+<section class="library-card"><h2>允许搜索公开网页</h2><p>想补充资料之外的公开信息时开启；在问答页选择联网并提交问题时开始搜索。</p><form id="network-settings"><fieldset id="settings-fields" disabled>
+<label class="consent"><input id="network-enabled" type="checkbox" role="switch"> 开启公开网页搜索</label><p class="library-hint">切换后自动保存。这里只设置开关，不会开始搜索。</p><p class="library-hint">DeepSeek 可能按用量收费；每条问题只发送一次，申请最多 5 次搜索。关闭后，本地问答继续可用；包含网页依据的旧回答和引用会暂时无法查看。</p></fieldset></form></section>
+<section class="library-card"><h2>DeepSeek 密钥状态</h2><p id="credential-status">尚未读取</p><p class="library-hint">搜索密钥由服务环境配置，开始搜索时检查可用性。</p></section>
+<section class="library-card"><h2>可信网站</h2><p>服务只读取获准网站的公开网页。搜索返回其他网站时，会列出受阻来源，供你决定是否添加。</p><div class="network-actions"><label for="network-preset">网站预设组</label><select id="network-preset" disabled><option value="">选择一组网站</option></select><button id="network-preset-add" type="button" class="secondary-button" disabled>加入待保存名单</button></div><label for="network-import">导入公司提供的网站白名单（可选）</label><input id="network-import" type="file" accept=".txt,.csv,text/plain,text/csv" disabled><p id="network-import-status" class="library-hint" role="status" aria-live="polite">文本文件每行一个域名，也可用逗号或分号分隔。仅在本机读取你选择的文件；检查名单后再保存，不会自动搜索。</p><details><summary>查看或修改网站名单</summary><div class="network-columns"><div><label for="network-allow">允许读取的域名</label><textarea id="network-allow" form="network-settings" rows="3" spellcheck="false" disabled></textarea></div><div><label for="network-deny">排除的域名（可选）</label><textarea id="network-deny" form="network-settings" rows="3" spellcheck="false" disabled></textarea></div></div><label class="consent"><input id="network-include-subdomains" type="checkbox" form="network-settings" disabled> 同时允许名单中域名的下级域名</label><p class="library-hint">每行一个域名，例如 stats.gov.cn；不填 https://、端口或路径。服务只读取 https 网页，http 地址不会打开。默认只允许填写的精确域名；勾选后，stats.gov.cn 也包含 www.stats.gov.cn 等下级域名，仍不包含其他相似名称。排除名单优先；仅本次允许的域名始终精确匹配。名单限制服务读取来源，不能保证 DeepSeek 服务端只搜索这些网站。</p><button class="text-button" type="submit" form="network-settings" data-policy-save disabled>保存修改</button><button class="secondary-button" type="button" data-policy-reset>取消本页未保存修改</button></details></section>
+<section class="library-card"><h2>敏感词（可选）</h2><p>填写不希望出现在公开问题中的词，例如内部简称。保存后会阻止发送含这些词的问题。</p><details><summary>添加或修改敏感词</summary><label for="network-sensitive">每行一个词</label><textarea id="network-sensitive" form="network-settings" rows="2" autocomplete="off" spellcheck="false" placeholder="仅保存在本机" disabled></textarea><p class="library-hint">仍需要你逐次检查公开问题，词表不能保证发现所有内部信息。</p><button class="text-button" type="submit" form="network-settings" data-policy-save disabled>保存修改</button><button class="secondary-button" type="button" data-policy-reset>取消本页未保存修改</button></details></section>
+<p class="answer-note">需要搜索时，请回到知识问答页，勾选“同时搜索公开网页”，填写本次公开问题后提交。搜索可能产生费用，实际用量可在运行记录中查看。</p>
+<footer class="page-footer">回答默认使用本地资料 · 设置不触发搜索</footer></main></div></body></html>

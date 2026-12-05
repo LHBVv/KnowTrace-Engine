@@ -1,0 +1,245 @@
+{
+ "protocol": "en-zero-adaptation-v1",
+ "drafted_by": "claude",
+ "questions": [
+  {
+   "id": "e01",
+   "type": "fact",
+   "file": "00700_2025_annual_en.pdf",
+   "page": 4,
+   "question": "What were Tencent's total revenues for 2025?",
+   "must": [
+    "751,766"
+   ]
+  },
+  {
+   "id": "e02",
+   "type": "fact",
+   "file": "00700_2025_annual_en.pdf",
+   "page": 5,
+   "question": "What was Tencent's profit attributable to equity holders of the Company for 2025?",
+   "must": [
+    "224,842"
+   ]
+  },
+  {
+   "id": "e03",
+   "type": "table",
+   "file": "00700_2025_annual_en.pdf",
+   "page": 130,
+   "question": "What was Tencent's basic earnings per share for 2025, in RMB?",
+   "must": [
+    "24.749"
+   ]
+  },
+  {
+   "id": "e04",
+   "type": "fact",
+   "file": "00700_2025_annual_en.pdf",
+   "page": 7,
+   "question": "What final dividend per share did Tencent's board recommend for 2025?",
+   "must": [
+    "5.30"
+   ]
+  },
+  {
+   "id": "e05",
+   "type": "fact",
+   "file": "00700_2025_annual_en.pdf",
+   "page": 81,
+   "question": "How many employees did Tencent have at 31 December 2025?",
+   "must": [
+    "115,849"
+   ]
+  },
+  {
+   "id": "e06",
+   "type": "cross_period",
+   "file": "00700_2025_annual_en.pdf",
+   "page": 4,
+   "question": "What were Tencent's revenues in 2024 and in 2025?",
+   "must": [
+    "660,257",
+    "751,766"
+   ]
+  },
+  {
+   "id": "e07",
+   "type": "table",
+   "file": "00700_2025_annual_en.pdf",
+   "page": 4,
+   "question": "What was Tencent's gross profit in 2023?",
+   "must": [
+    "293,109"
+   ]
+  },
+  {
+   "id": "e08",
+   "type": "table",
+   "file": "00700_2025_annual_en.pdf",
+   "page": 12,
+   "question": "What were Tencent's revenues for the fourth quarter of 2025?",
+   "must": [
+    "194,371"
+   ]
+  },
+  {
+   "id": "e09",
+   "type": "insufficient",
+   "file": "00700_2025_annual_en.pdf",
+   "page": null,
+   "question": "What were Tencent's revenues for the first quarter of 2026?",
+   "must": []
+  },
+  {
+   "id": "e10",
+   "type": "table",
+   "file": "300750_2025_annual_en.pdf",
+   "page": 8,
+   "question": "What was CATL's basic earnings per share for 2025?",
+   "must": [
+    "16.14"
+   ]
+  },
+  {
+   "id": "e11",
+   "type": "table",
+   "file": "300750_2025_annual_en.pdf",
+   "page": 125,
+   "question": "What were CATL's consolidated research and development expenses in 2025?",
+   "must": [
+    "22,146,581"
+   ]
+  },
+  {
+   "id": "e12",
+   "type": "cross_period",
+   "file": "300750_2025_annual_en.pdf",
+   "page": 125,
+   "question": "What were CATL's consolidated research and development expenses in 2024 and 2025?",
+   "must": [
+    "18,606,756",
+    "22,146,581"
+   ]
+  },
+  {
+   "id": "e13",
+   "type": "fact",
+   "file": "300750_2025_annual_en.pdf",
+   "page": 278,
+   "question": "Who is the controlling shareholder of CATL?",
+   "must": [
+    "Ruiting"
+   ]
+  },
+  {
+   "id": "e14",
+   "type": "table",
+   "file": "300750_2025_annual_en.pdf",
+   "page": 8,
+   "question": "What was CATL's net cash flow from operating activities in 2025?",
+   "must": [
+    "133,219,982"
+   ]
+  },
+  {
+   "id": "e15",
+   "type": "table",
+   "file": "300750_2025_annual_en.pdf",
+   "page": 8,
+   "question": "What was CATL's diluted earnings per share in 2023?",
+   "must": [
+    "10.05"
+   ]
+  },
+  {
+   "id": "e16",
+   "type": "insufficient",
+   "file": "300750_2025_annual_en.pdf",
+   "page": null,
+   "question": "What was CATL's average selling price per Wh of power batteries in 2025?",
+   "must": []
+  },
+  {
+   "id": "e17",
+   "type": "table",
+   "file": "002594_2025_annual_en.pdf",
+   "page": 144,
+   "question": "What was BYD's basic earnings per share for 2025?",
+   "must": [
+    "3.58"
+   ]
+  },
+  {
+   "id": "e18",
+   "type": "table",
+   "file": "002594_2025_annual_en.pdf",
+   "page": 144,
+   "question": "What profit was attributable to BYD's non-controlling interests in 2025?",
+   "must": [
+    "1,141,736"
+   ]
+  },
+  {
+   "id": "e19",
+   "type": "cross_period",
+   "file": "002594_2025_annual_en.pdf",
+   "page": 144,
+   "question": "What was BYD's basic earnings per share in 2024 and in 2025?",
+   "must": [
+    "4.61",
+    "3.58"
+   ]
+  },
+  {
+   "id": "e20",
+   "type": "table",
+   "file": "002594_2025_annual_en.pdf",
+   "page": 144,
+   "question": "What was BYD's net profit attributable to owners of the parent in 2025?",
+   "must": [
+    "32,619,022"
+   ]
+  },
+  {
+   "id": "e21",
+   "type": "insufficient",
+   "file": "002594_2025_annual_en.pdf",
+   "page": null,
+   "question": "What was BYD's average production cost per vehicle in 2025?",
+   "must": []
+  },
+  {
+   "id": "e22",
+   "type": "cross_document",
+   "file": "00700_2025_annual_en.pdf",
+   "page": 130,
+   "question": "Between Tencent and CATL, which had the higher basic earnings per share for 2025?",
+   "must": [
+    "24.749",
+    "16.14"
+   ]
+  },
+  {
+   "id": "e23",
+   "type": "cross_document",
+   "file": "300750_2025_annual_en.pdf",
+   "page": 8,
+   "question": "What were the 2025 basic earnings per share of CATL and of BYD?",
+   "must": [
+    "16.14",
+    "3.58"
+   ]
+  },
+  {
+   "id": "e24",
+   "type": "fact",
+   "file": "300750_2025_annual_en.pdf",
+   "page": 107,
+   "question": "About what share of CATL's issued shares does Xiamen Ruiting Investment hold?",
+   "must": [
+    "22.45"
+   ]
+  }
+ ]
+}

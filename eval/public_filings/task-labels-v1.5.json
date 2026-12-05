@@ -1,0 +1,1736 @@
+{
+ "protocol": "task-labels-v1",
+ "candidates_sha256": "cc151226a23c006af2c8d1e06fe1dff9344440e979c3c8467f9353684f87de32",
+ "note": "K7.5 #103: from gold data, not run results; holdout by rule only",
+ "rows": [
+  {
+   "case": "q01",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q02",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q03",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q04",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": true
+  },
+  {
+   "case": "q05",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q06",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q07",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "q08",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q09",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q10",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q11",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q12",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q13",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q14",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q15",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q16",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q17",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q18",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q19",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q20",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q21",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q22",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q23",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q24",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q25",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q26",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "q27",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q28",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q29",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q30",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q31",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q32",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q33",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q34",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q35",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q36",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q37",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q38",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q39",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q40",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q41",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "q42",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q43",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q44",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q45",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q46",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q47",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q48",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q49",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q50",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q51",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q52",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q53",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q54",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q55",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "q56",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q57",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q58",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "q59",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q60",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q61",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q62",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q63",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q64",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q65",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q66",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q67",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q68",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q69",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q70",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "q71",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q72",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q73",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q74",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q75",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q76",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q77",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q78",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q79",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q80",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "m01",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m02",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "m03",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m04",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m05",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m06",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m07",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m08",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "m09",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m11",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m12",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "m13",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m14",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "m15",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m16",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m17",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "m18",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m19",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m20",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m21",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m22",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m23",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m24",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "m25",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "m26",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "m30",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m31",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "m32",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "m27",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "a02",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a03",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a04",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a05",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a06",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a07",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a08",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a09",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a10",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a11",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a12",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a13",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a14",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "a15",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t01",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t02",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t03",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t04",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t05",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t06",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t07",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t08",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t09",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t10",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t11",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t12",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t13",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t14",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t15",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t16",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "t17",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t18",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "t19",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "t20",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "t21",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t22",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t23",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t24",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t25",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t26",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t27",
+   "turn": "t1",
+   "group": "regression",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "t28",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t29",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t30",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t31",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "t32",
+   "turn": "t1",
+   "group": "holdout",
+   "task": "open",
+   "needs_calculation": false
+  },
+  {
+   "case": "mk01",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "mk02",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "mk03",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "mk04",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "mk05",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "mk06",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "mk07",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "mk08",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "mk09",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "mk10",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c01",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c01",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c01",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c02",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "c02",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c02",
+   "turn": "t3",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "c03",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c03",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c03",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c04",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c04",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c04",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c05",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c05",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c05",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c06",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c06",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c06",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c07",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c07",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c07",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c08",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c08",
+   "turn": "t2",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "c08",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c09",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c09",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c09",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c10",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c10",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c10",
+   "turn": "t3",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "c11",
+   "turn": "t1",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "c11",
+   "turn": "t2",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "c11",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c12",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c12",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c13",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": true
+  },
+  {
+   "case": "c13",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c13",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c14",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c14",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c14",
+   "turn": "t3",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c15",
+   "turn": "t1",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c15",
+   "turn": "t2",
+   "group": "regression",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "c15",
+   "turn": "t3",
+   "group": "regression",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "q11v1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q11v2",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q11v3",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q12v1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q12v2",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q12v3",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q13v1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q13v2",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q13v3",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q21v1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q21v2",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q21v3",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q22v1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q22v2",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q22v3",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q23v1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q23v2",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q23v3",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q01c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q02c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q05c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q06c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q07c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "q08c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q14c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q15c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q16c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q19c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q24c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q25c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q26c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "q27c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q30c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q41c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": true
+  },
+  {
+   "case": "q57c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": false
+  },
+  {
+   "case": "q59c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q61c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "lookup",
+   "needs_calculation": false
+  },
+  {
+   "case": "q72c1",
+   "turn": "t1",
+   "group": "variant",
+   "task": "matrix",
+   "needs_calculation": false
+  }
+ ]
+}

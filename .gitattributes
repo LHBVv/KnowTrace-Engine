@@ -1,0 +1,21 @@
+*.py text eol=lf
+*.pyi text eol=lf
+*.sh text eol=lf
+.githooks/* text eol=lf
+# Preserve the upstream vocabulary bytes used by the fixed SHA-256 check.
+src/kb_agent/llm/assets/deepseek_v41_1017/tokenizer.json -text -diff
+*.md text eol=lf
+# The public-set freeze records file SHA-256s; keep the bytes identical on every checkout.
+eval/public_filings/authoring.json text eol=lf
+eval/public_filings/candidates.json text eol=lf
+eval/public_filings/freeze.json text eol=lf
+eval/public_filings/variants.json text eol=lf
+# v1.5 (#91, #102): its frozen files, case lists and maps, hashed byte for byte the same way.
+eval/public_filings/v1.5/** text eol=lf
+# The read-only gRPC contract copy: proto/source.json records its SHA-256, so keep the bytes identical on every checkout.
+proto/** text eol=lf
+# The engine image builds on Linux from the working copy: keep RUN line continuations, the
+# context allowlist and the lockfile byte-identical on every checkout (#51).
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+uv.lock text eol=lf
