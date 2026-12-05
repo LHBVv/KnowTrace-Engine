@@ -49,28 +49,28 @@ uv run --no-sync python scripts/demo_web.py
 
 ```mermaid
 flowchart LR
-    user[研究员] --> web[网页]
-    web --> server[KnowTrace Server<br/>Go：登录、权限、模型网关、异步导入]
+    user["研究员"] --> web["网页"]
+    web --> server["KnowTrace Server<br/>Go：登录、权限、模型网关、异步导入"]
     server -- gRPC --> engine
-    subgraph engine[KnowTrace 引擎（本仓库，Python）]
+    subgraph engine["KnowTrace 引擎（本仓库，Python）"]
         direction TB
-        parse[解析<br/>表格、OCR、图表] --> index[切块与索引]
-        index --> retrieve[检索<br/>向量＋关键词融合、重排、按公司和报告期过滤]
-        retrieve --> answer[回答<br/>固定流程或 Agent，自动分流]
-        report[LangGraph 报告<br/>逐节写作、人工审核] --> answer
-        supervisor[Supervisor<br/>按角色分工、共享预算] --> answer
-        parse --> graph[GraphRAG 实体关系库]
-        answer --> lookup[relation_lookup] --> graph
-        answer --> catalog[MCP 客户端<br/>list_filings 公告目录]
-        snapshot[冻结行情快照] --> market[日行情文档] --> index
-        snapshot --> quote[MCP 行情服务<br/>market_quote]
-        answer --> check[核对<br/>引用、数值、单位、期间与口径]
-        check -.-> eval[离线评测<br/>过程、检索、断言、整题]
+        parse["解析<br/>表格、OCR、图表"] --> index["切块与索引"]
+        index --> retrieve["检索<br/>向量＋关键词融合、重排、按公司和报告期过滤"]
+        retrieve --> answer["回答<br/>固定流程或 Agent，自动分流"]
+        report["LangGraph 报告<br/>逐节写作、人工审核"] --> answer
+        supervisor["Supervisor<br/>按角色分工、共享预算"] --> answer
+        parse --> kg["GraphRAG 实体关系库"]
+        answer --> lookup["relation_lookup"] --> kg
+        answer --> catalog["MCP 客户端<br/>list_filings 公告目录"]
+        snapshot["冻结行情快照"] --> market["日行情文档"] --> index
+        snapshot --> quote["MCP 行情服务<br/>market_quote"]
+        answer --> check["核对<br/>引用、数值、单位、期间与口径"]
+        check -.-> eval["离线评测<br/>过程、检索、断言、整题"]
     end
-    client[外部 MCP 客户端] --> mcp[stdio / Streamable HTTP<br/>只读 search_filings]
+    client["外部 MCP 客户端"] --> mcp["stdio / Streamable HTTP<br/>只读 search_filings"]
     mcp --> retrieve
-    engine --> pg[(PostgreSQL＋pgvector)]
-    engine --> models[模型服务<br/>OpenAI 兼容]
+    engine --> pg[("PostgreSQL＋pgvector")]
+    engine --> models["模型服务<br/>OpenAI 兼容"]
 ```
 
 ## 快速开始
